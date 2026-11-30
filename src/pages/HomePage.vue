@@ -119,10 +119,10 @@ onMounted(() => {
 
     <section id="signature-offers" class="scroll-mt-20 bg-white px-5 py-14 md:py-16 lg:px-8">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-3xl">
+        <div>
           <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">Signature offers</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy md:text-4xl">Two things we do best</h2>
-          <p class="mt-3 text-base leading-7 text-muted">Each offer is built around a clear result for your organisation, a tested way of getting there, and measures that show it worked.</p>
+          <p class="mt-3 text-justify text-base leading-7 text-muted">Each offer is built around a clear result for your organisation, a tested way of getting there, and measures that show it worked.</p>
         </div>
 
         <div class="mt-8 grid gap-6 lg:grid-cols-2">
