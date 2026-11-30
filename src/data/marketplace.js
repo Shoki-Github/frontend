@@ -174,6 +174,30 @@ const freeResources = [
     status: 'free',
     url: 'https://claude.ai/artifact/PtS6H55QvH9wMfEgE5xULP',
   },
+  {
+    slug: 'hidden-mel-market-dira-2050',
+    category: 'free-resource',
+    title: 'The Hidden MEL Market: 20 Openings under Dira 2050',
+    summary: 'Slide deck mapping new demand for MEL across government, business, development partners and frontier areas such as carbon and satellite monitoring.',
+    audience: 'MEL professionals, consultants and evaluation units',
+    details: ['14-slide deck', 'Public sources'],
+    outcomes: ['Four markets and who pays', 'Six business models', 'A 90-day plan to start'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/6xSJ1nrVyyhubBXPPXSL73',
+  },
+  {
+    slug: 'mining-sustainability-dira-2050',
+    category: 'free-resource',
+    title: 'Mining Sustainability Gaps, Dira 2050 and Hidden MEL Opportunities',
+    summary: 'Which global mining sustainability problems remain unsolved, how far Dira 2050 addresses them, and what should be monitored.',
+    audience: 'Mining sector, regulators, investors and evaluators',
+    details: ['Sourced briefing', 'Three parts'],
+    outcomes: ['Priority unresolved issues', 'What Dira 2050 covers and misses', 'Indicators for mining MEL'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/NiaBDuiBWwMuojXnW6J9wc',
+  },
 ]
 
 export const catalogueItems = [...freeResources, ...liveTraining, ...onlineCourses, ...digitalProducts]
