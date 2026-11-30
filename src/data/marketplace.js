@@ -198,30 +198,6 @@ const freeResources = [
     status: 'free',
     url: 'https://claude.ai/artifact/NiaBDuiBWwMuojXnW6J9wc',
   },
-  {
-    slug: 'freight-logistics-mel-2026',
-    category: 'free-resource',
-    title: 'Tanzania Freight & Logistics 2026: Changes, Solutions and MEL Metrics',
-    summary: 'What changed at the port, borders and corridors in 2025–26, which solutions have evidence behind them, and the indicators logistics firms should track.',
-    audience: 'Logistics firms, cargo owners, regulators and evaluators',
-    details: ['Sourced briefing', 'Indicator set included'],
-    outcomes: ['13 changes that matter', 'Evidence ratings for 9 solutions', '11 core indicators and 7 tests'],
-    price: 'Free',
-    status: 'free',
-    url: 'https://claude.ai/artifact/KdjHt1ZiGQiQ2PJBGVqP1u',
-  },
-  {
-    slug: 'build-ai-prototypes-mel',
-    category: 'free-resource',
-    title: 'Build AI Prototypes Without Code: A Learning Path for MEL',
-    summary: 'A six-week, self-guided path from idea to a working AI indicator tracker using KoboToolbox, Airtable, Make, Claude and a no-code dashboard.',
-    audience: 'MEL officers and analysts with no coding background',
-    details: ['Self-guided learning path', 'About 5 hours a week'],
-    outcomes: ['Six hands-on modules', 'A tool kit with free options', 'A capstone indicator tracker'],
-    price: 'Free',
-    status: 'free',
-    url: 'https://claude.ai/artifact/QpSAU6EHG8sWiZSWBcbQ8B',
-  },
 ]
 
 export const catalogueItems = [...freeResources.filter((r) => !r.awaitingShare), ...liveTraining, ...onlineCourses, ...digitalProducts]
