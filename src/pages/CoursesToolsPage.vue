@@ -30,7 +30,7 @@ const waitlistHref = (item) => `mailto:${brand.email}?subject=${encodeURICompone
 
     <section class="bg-white px-5 py-12 md:py-14 lg:px-8">
       <div class="mx-auto max-w-7xl">
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <button
             v-for="category in catalogueCategories"
             :key="category.id"
@@ -57,8 +57,8 @@ const waitlistHref = (item) => `mailto:${brand.email}?subject=${encodeURICompone
               <p class="text-xs font-bold uppercase tracking-wide text-brand">{{ categoryLabel(item.category) }}</p>
               <span
                 class="rounded-full px-3 py-1 text-xs font-bold"
-                :class="item.status === 'available' ? 'bg-[#e6f3f1] text-brand-dark' : 'bg-[#fbf6e8] text-[#7a5d00]'"
-              >{{ item.status === 'available' ? 'Available now' : 'Coming soon' }}</span>
+                :class="item.status === 'coming-soon' ? 'bg-[#fbf6e8] text-[#7a5d00]' : 'bg-[#e6f3f1] text-brand-dark'"
+              >{{ { available: 'Available now', free: 'Free', 'coming-soon': 'Coming soon' }[item.status] }}</span>
             </div>
             <h3 class="mt-3 text-lg font-bold leading-snug text-navy">{{ item.title }}</h3>
             <p class="mt-2 text-base leading-7 text-muted">{{ item.summary }}</p>
@@ -70,8 +70,15 @@ const waitlistHref = (item) => `mailto:${brand.email}?subject=${encodeURICompone
             <div class="flex-1" aria-hidden="true"></div>
             <div class="mt-5 flex items-center justify-between gap-3 border-t border-[#e5dfcd] pt-4">
               <p class="text-sm font-bold text-navy">{{ item.price || 'Price on request' }}</p>
+              <a
+                v-if="item.status === 'free'"
+                class="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark"
+                :href="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open <span class="ml-1" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
               <RouterLink
-                v-if="item.status === 'available'"
+                v-else-if="item.status === 'available'"
                 class="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark"
                 :to="{ path: '/contact', query: { topic: item.title } }"
               >Book or enquire</RouterLink>

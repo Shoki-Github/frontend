@@ -5,10 +5,15 @@
 //
 // status: 'available' → "Book / enquire" goes to the contact form
 //         'coming-soon' → "Join the waitlist" opens an email
+//         'free' → "Open" links to the resource where it is hosted (Claude or
+//                  ChatGPT). Each must be shared publicly at its source and
+//                  checked for client names before it is listed here.
+//                  To charge later, change status and add a sign-up step.
 // price:  leave null to show "Price on request".
 import { publishedLearnProducts } from './learnProducts'
 
 export const catalogueCategories = [
+  { id: 'free-resource', label: 'Free resources', description: 'Interactive tools and question banks you can open and use now, at no cost.' },
   { id: 'live-training', label: 'Live training', description: 'Instructor-led courses, in person or online, for teams and open groups.' },
   { id: 'online-course', label: 'Online courses', description: 'Self-paced courses you can take anywhere, with certificates of completion.' },
   { id: 'digital-product', label: 'Digital tools', description: 'Ready-to-use tools, templates and platforms for MEL and reporting.' },
@@ -120,4 +125,55 @@ const digitalProducts = [
   },
 ]
 
-export const catalogueItems = [...liveTraining, ...onlineCourses, ...digitalProducts]
+const freeResources = [
+  {
+    slug: 'dira-2050-skills-compass',
+    category: 'free-resource',
+    title: 'Dira 2050 Skills Compass',
+    summary: 'Set your role, rate your MEL skills, see your gaps, then pick a project that closes them.',
+    audience: 'MEL officers, planners and managers working on Dira 2050',
+    details: ['Interactive self-assessment'],
+    outcomes: ['Skill ratings by role', 'Your priority gaps', 'A practice project to close them'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/RxSGCBDv6mw8D3dm2oHX1K',
+  },
+  {
+    slug: 'nine-mel-questions-dira-2050',
+    category: 'free-resource',
+    title: 'Nine MEL Questions for Dira 2050',
+    summary: 'A strategic question bank to monitor progress, evaluate results and generate learning on the road to 2050.',
+    audience: 'Leaders, planners and evaluators',
+    details: ['Question bank', 'Monitoring · Evaluation · Learning'],
+    outcomes: ['Three monitoring questions', 'Three evaluation questions', 'Three learning questions'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/7eMvBmUvuSNqqWpsz7ihGU',
+  },
+  {
+    slug: 'socratic-questions-dira-2050',
+    category: 'free-resource',
+    title: '25 Socratic Questions for Dira 2050 MEL Practice',
+    summary: 'Provocative reflection questions grounded in realist evaluation, contribution analysis, process tracing and QCA.',
+    audience: 'Evaluators, MEL teams and reviewers',
+    details: ['Reflection cards', 'For workshops and team reviews'],
+    outcomes: ['Test your theory of change', 'Probe contribution claims', 'Sharpen evaluation questions'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/UYP8SrpTk1yD7fxJEFPDRC',
+  },
+  {
+    slug: 'dira-2050-ai-dividend',
+    category: 'free-resource',
+    title: 'Dira 2050 AI Dividend',
+    summary: 'Scenario model: can AI help Tanzania reach a US$1 trillion economy by 2050, and what must be measured on the way?',
+    audience: 'Policy makers, private sector leaders and MEL specialists',
+    details: ['Interactive scenario model', 'Sourced statistics'],
+    outcomes: ['Growth scenarios with and without AI', 'An M&E plan for AI adoption', 'Private-sector MEL opportunities'],
+    price: 'Free',
+    status: 'free',
+    url: 'https://claude.ai/artifact/PtS6H55QvH9wMfEgE5xULP',
+  },
+]
+
+export const catalogueItems = [...freeResources, ...liveTraining, ...onlineCourses, ...digitalProducts]

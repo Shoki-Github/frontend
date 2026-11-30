@@ -63,6 +63,7 @@ import { diraAudiences, diraIntro, diraSkills, diraSources, diraSystem } from '.
         <div class="flex flex-wrap gap-3">
           <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark" :to="{ path: '/contact', query: { topic: 'Dira 2050 Evidence-to-Action Intelligence' } }">Talk to us</RouterLink>
           <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md border border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-navy" :to="{ path: '/', hash: '#signature-offers' }">See the offers</RouterLink>
+          <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md border border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-navy" :to="{ path: '/courses-and-tools', query: { type: 'free-resource' } }">Free Dira 2050 tools</RouterLink>
         </div>
       </div>
     </section>
