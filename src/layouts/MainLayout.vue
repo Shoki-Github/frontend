@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import BrandLogo from '../components/BrandLogo.vue'
+import PageNav from '../components/PageNav.vue'
 import { publishedCaseStudies } from '../data/caseStudies'
 import { ENABLE_ACCOUNTS } from '../data/features'
 import { brand } from '../data/siteContent'
@@ -83,6 +84,8 @@ async function logout() {
     <main>
       <slot />
     </main>
+
+    <PageNav />
 
     <footer class="bg-navy text-white">
       <div class="mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:px-8">
