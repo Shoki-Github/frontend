@@ -14,7 +14,7 @@ async function submit() {
   submitting.value = true
   try {
     await auth.register({ ...form })
-    await router.push('/learn')
+    await router.push('/courses-and-tools')
   } catch (error) {
     console.error('Account registration failed.', error)
     failed.value = true

@@ -1,4 +1,4 @@
-// Training offers shown on /learn. Confirm durations and formats before launch.
+// Live training offers shown on /courses-and-tools (via marketplace.js). Confirm durations and formats before launch.
 export const publishedLearnProducts = [
   {
     slug: 'mel-foundations',
