@@ -209,7 +209,6 @@ const freeResources = [
     price: 'Free',
     status: 'free',
     url: 'https://claude.ai/artifact/KdjHt1ZiGQiQ2PJBGVqP1u',
-    awaitingShare: true, // list once shared publicly on claude.ai
   },
   {
     slug: 'build-ai-prototypes-mel',
@@ -222,7 +221,6 @@ const freeResources = [
     price: 'Free',
     status: 'free',
     url: 'https://claude.ai/artifact/QpSAU6EHG8sWiZSWBcbQ8B',
-    awaitingShare: true, // list once shared publicly on claude.ai
   },
 ]
 
