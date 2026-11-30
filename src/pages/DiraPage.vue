@@ -6,12 +6,13 @@ import { diraAudiences, diraIntro, diraSkills, diraSources, diraSystem } from '.
 
 <template>
   <div>
-    <PageBanner :title="diraIntro.title" breadcrumb="MEL for Dira 2050" :subtitle="diraIntro.lead" large />
+    <PageBanner :title="diraIntro.title" breadcrumb="Dira 2050" :subtitle="diraIntro.promise" large />
 
     <section class="bg-white px-5 py-14 md:py-16 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">What is changing</p>
         <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy md:text-4xl">A new results system for national development</h2>
+        <p class="mt-4 max-w-4xl text-base leading-7 text-muted md:text-lg md:leading-8">{{ diraIntro.lead }}</p>
         <div class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article v-for="item in diraSystem" :key="item.title" class="rounded-xl border border-[#e5dfcd] bg-paper p-5">
             <h3 class="text-lg font-bold leading-snug text-navy">{{ item.title }}</h3>
@@ -60,7 +61,7 @@ import { diraAudiences, diraIntro, diraSkills, diraSources, diraSystem } from '.
           <p class="mt-3 text-base leading-7 text-slate-200">Our two signature offers, Digital MEL in 90 Days and Evaluations That Get Used, are built for exactly this shift from activities to results.</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark" :to="{ path: '/contact', query: { topic: 'MEL for Dira 2050' } }">Talk to us</RouterLink>
+          <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark" :to="{ path: '/contact', query: { topic: 'Dira 2050 Evidence-to-Action Intelligence' } }">Talk to us</RouterLink>
           <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md border border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-navy" :to="{ path: '/', hash: '#signature-offers' }">See the offers</RouterLink>
         </div>
       </div>

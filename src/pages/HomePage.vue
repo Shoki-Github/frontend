@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import NewsletterSignup from '../components/NewsletterSignup.vue'
 import SocialProof from '../components/SocialProof.vue'
 import { publishedCaseStudies } from '../data/caseStudies'
+import { diraIntro } from '../data/dira2050'
 import { insights } from '../data/insights'
 import { homeContent } from '../data/siteContent'
 import { toolkitGuides } from '../data/toolkitGuides'
@@ -165,6 +166,17 @@ onMounted(() => {
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="bg-paper px-5 py-12 md:py-14 lg:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 border-l-4 border-[#c9a227] bg-white p-6 md:flex-row md:items-center md:p-8">
+        <div class="max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">National priority</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-navy md:text-3xl">{{ diraIntro.title }}</h2>
+          <p class="mt-3 text-base leading-7 text-muted md:text-lg">{{ diraIntro.shortPromise }}</p>
+        </div>
+        <RouterLink class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark" to="/dira-2050">Explore Dira 2050 <span class="ml-2" aria-hidden="true">→</span></RouterLink>
       </div>
     </section>
 

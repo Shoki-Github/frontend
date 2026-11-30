@@ -38,10 +38,10 @@ async function logout() {
           <RouterLink class="nav-link" to="/">Home</RouterLink>
           <RouterLink class="nav-link" to="/about">About</RouterLink>
           <RouterLink class="nav-link" to="/services">Services</RouterLink>
+          <RouterLink class="nav-link" to="/dira-2050">Dira 2050</RouterLink>
           <RouterLink class="nav-link" to="/ai-opportunities">AI for MEL</RouterLink>
           <RouterLink v-if="publishedCaseStudies.length >= 2" class="nav-link" to="/case-studies">Case Studies</RouterLink>
           <RouterLink class="nav-link" to="/learn">Training</RouterLink>
-          <RouterLink class="nav-link" to="/toolkit">Toolkit</RouterLink>
           <RouterLink class="ml-2 inline-flex min-h-10 items-center rounded-md bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark" to="/contact">Let’s talk</RouterLink>
           <RouterLink v-if="auth.user?.can_manage_consultations || auth.user?.can_manage_content" class="nav-link" to="/admin">Admin</RouterLink>
           <RouterLink v-if="ENABLE_ACCOUNTS && !auth.isAuthenticated" class="nav-link" to="/login">Sign in</RouterLink>
@@ -71,10 +71,10 @@ async function logout() {
           <RouterLink class="mobile-menu-link" to="/">Home</RouterLink>
           <RouterLink class="mobile-menu-link" to="/about">About</RouterLink>
           <RouterLink class="mobile-menu-link" to="/services">Services</RouterLink>
+          <RouterLink class="mobile-menu-link" to="/dira-2050">Dira 2050</RouterLink>
           <RouterLink class="mobile-menu-link" to="/ai-opportunities">AI for MEL</RouterLink>
           <RouterLink v-if="publishedCaseStudies.length >= 2" class="mobile-menu-link" to="/case-studies">Case Studies</RouterLink>
           <RouterLink class="mobile-menu-link" to="/learn">Training</RouterLink>
-          <RouterLink class="mobile-menu-link" to="/toolkit">MEL Toolkit</RouterLink>
           <RouterLink class="mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-base font-bold text-white transition hover:bg-brand-dark" to="/contact">Let’s talk</RouterLink>
           <RouterLink v-if="auth.user?.can_manage_consultations || auth.user?.can_manage_content" class="mobile-menu-link" to="/admin">Admin</RouterLink>
         </div>
@@ -110,7 +110,7 @@ async function logout() {
             <li v-if="publishedCaseStudies.length >= 2"><RouterLink class="transition-colors hover:text-white" to="/case-studies">Case Studies</RouterLink></li>
             <li v-if="publishedLearnProducts.length"><RouterLink class="transition-colors hover:text-white" to="/learn">Training &amp; Courses</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/toolkit">MEL Toolkit</RouterLink></li>
-            <li><RouterLink class="transition-colors hover:text-white" to="/dira-2050">MEL for Dira 2050</RouterLink></li>
+            <li><RouterLink class="transition-colors hover:text-white" to="/dira-2050">Dira 2050 Evidence-to-Action Intelligence</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/capability">Capability Statement</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/contact">Contact</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/privacy">Privacy</RouterLink></li>

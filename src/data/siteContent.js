@@ -273,7 +273,7 @@ export const sectors = [
     offerId: 'digital-mel-90-days',
     insights: ['transforming-data-into-decisions'],
     guides: ['theory-of-change', 'data-quality-checks'],
-    extraLink: { label: 'MEL for Dira 2050', to: '/dira-2050' },
+    extraLink: { label: 'Dira 2050 Evidence-to-Action Intelligence', to: '/dira-2050' },
   },
 ]
 

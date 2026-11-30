@@ -1,8 +1,11 @@
-// Content for the "MEL for Dira 2050" page (/dira-2050).
+// Content for the "Dira 2050 Evidence-to-Action Intelligence" page (/dira-2050).
 // Facts are from official documents; keep the sources list current.
 
 export const diraIntro = {
-  title: 'MEL for Dira 2050',
+  title: 'Dira 2050 Evidence-to-Action Intelligence',
+  menuLabel: 'Dira 2050',
+  promise: 'Helping Tanzanian public institutions, private enterprises and research organisations translate national development ambitions into measurable performance, evidence-informed decisions, accountable actions and verifiable development results.',
+  shortPromise: 'Helping public institutions, businesses and research organisations turn Dira 2050 ambitions into measurable results and evidence-informed decisions.',
   lead: 'Dira 2050 moves Tanzania from counting activities to proving results. The Fourth Five-Year Development Plan (FYDP IV, 2026/27–2030/31) puts a results-based monitoring, evaluation, accountability and learning system at the centre of delivery. That system needs MEL skills many institutions are still building.',
 }
 
