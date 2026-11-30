@@ -275,6 +275,7 @@ onMounted(() => {
           <div class="flex gap-5">
             <RouterLink v-if="latestInsights.length" class="text-sm font-bold text-brand underline underline-offset-2" to="/insights">All insights</RouterLink>
             <RouterLink class="text-sm font-bold text-brand underline underline-offset-2" to="/toolkit">All guides</RouterLink>
+            <RouterLink class="text-sm font-bold text-brand underline underline-offset-2" :to="{ path: '/courses-and-tools', query: { type: 'free-resource' } }">Free resources</RouterLink>
           </div>
         </div>
         <div class="mt-7 grid gap-4 md:grid-cols-3">

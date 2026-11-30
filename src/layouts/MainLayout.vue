@@ -111,6 +111,7 @@ async function logout() {
             <li><RouterLink class="transition-colors hover:text-white" to="/about">About</RouterLink></li>
             <li v-if="publishedCaseStudies.length >= 2"><RouterLink class="transition-colors hover:text-white" to="/case-studies">Case Studies</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/courses-and-tools">Courses &amp; Tools</RouterLink></li>
+            <li><RouterLink class="transition-colors hover:text-white" :to="{ path: '/courses-and-tools', query: { type: 'free-resource' } }">Free resources</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/toolkit">MEL Toolkit</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/dira-2050">Dira 2050 Evidence-to-Action Intelligence</RouterLink></li>
             <li><RouterLink class="transition-colors hover:text-white" to="/capability">Capability Statement</RouterLink></li>
