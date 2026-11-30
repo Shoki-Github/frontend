@@ -1,1 +1,68 @@
-export const publishedCaseStudies = []
+// Stories of impact. Clients are anonymised unless they have given written
+// permission to be named. Figures come from CLM's final reports; no quotes.
+export const publishedCaseStudies = [
+  {
+    slug: 'endline-evaluation-livelihoods-programme',
+    title: 'An endline evaluation that showed what changed, and what must happen before closure',
+    clientType: 'NGO and international funder',
+    sector: 'Livelihoods, health and psychosocial support',
+    sectorSlug: 'food-security-agriculture',
+    region: 'Coastal Tanzania',
+    year: 2026,
+    serviceSlug: 'mel-systems-evaluation',
+    offerId: 'evaluations-that-get-used',
+    summary: 'Independent endline evaluation of a three-year community programme combining livelihoods, savings groups, health and psychosocial support.',
+    challenge: 'After three years of community programming in two districts, an NGO and its international funder needed an independent endline evaluation. They wanted to know what had worked, for whom, and what would last once project support ended. Because the programme pursued livelihoods, savings, health, rights and psychosocial goals at once, no single indicator could tell the story.',
+    activities: [
+      'Agreed the evaluation questions in an inception report, framed on all six OECD-DAC criteria.',
+      'Ran a mixed-methods design: 35 structured interviews on KoboToolbox and two focus group discussions in Kiswahili, across 2 districts and 8 wards.',
+      'Triangulated survey and focus group evidence before rating each criterion.',
+      'Turned the findings into tiered recommendations, each with a named actor and timeframe: before closure, 1–6 months after, and future programming.',
+    ],
+    metrics: [
+      { value: '5 of 6', label: 'evaluation criteria rated High or Very High' },
+      { value: '88%', label: 'of respondents reported higher household income' },
+      { value: '94%', label: 'confirmed stronger community–government collaboration' },
+      { value: '36%', label: 'of facilitators believed groups could run without support' },
+    ],
+    result: 'Five of six criteria were rated High or Very High and 88% of respondents reported higher household income. The evaluation also flagged an early sustainability risk and set out a phased handover plan.',
+    actions: [
+      'Deliver outstanding productive equipment before the project closes.',
+      'Review loan cycling in savings groups, where 78% saved regularly but only 44% had borrowed.',
+      'Hand group leadership over in phases, with support to register mature groups.',
+      'Tailor support for persons with disabilities in future programming.',
+    ],
+  },
+  {
+    slug: 'baseline-violence-prevention-young-adolescents',
+    title: 'A baseline that gave a school violence-prevention project its starting line',
+    clientType: 'Child-protection NGO',
+    sector: 'Child protection, education and ASRH',
+    sectorSlug: 'education-skills',
+    region: 'Lake Zone, Tanzania',
+    year: 2025,
+    serviceSlug: 'mel-systems-evaluation',
+    offerId: null,
+    summary: 'Baseline survey for a project preventing violence against very young adolescents (ages 9–14) and transforming harmful gender norms.',
+    challenge: 'A child-protection NGO was launching a project to prevent violence against very young adolescents aged 9–14 and shift harmful gender norms through school and parenting programmes. It needed reliable starting values to set targets, adapt the programme and measure change later.',
+    activities: [
+      'Designed six baseline objectives covering violence prevalence, gender norms, barriers to parent and teacher involvement, corporal punishment and ASRH knowledge, prevention systems, and programme design.',
+      'Surveyed about 250 upper-primary pupils (57% girls) in government day schools in two wards, using KoboToolbox.',
+      'Added focus group discussions with children and key informant interviews.',
+      'Delivered a results framework, an MEL plan and an indicator tracking tool with baseline values and targets.',
+    ],
+    metrics: [
+      { value: '~250', label: 'pupils aged 9–14 surveyed, plus focus groups and interviews' },
+      { value: '64%', label: 'had been hit with an object in the past year (target: 30% reduction)' },
+      { value: '49%', label: 'had missed school for two weeks or more in a term' },
+      { value: '6', label: 'practical recommendations, from reporting channels to safeguarding policies' },
+    ],
+    result: 'The project now tracks clear starting values, such as 64% of pupils hit with an object in the past year, against agreed targets in its own indicator tracking tool.',
+    actions: [
+      'Strengthen children’s awareness of how and where to report violence.',
+      'Improve follow-up and accountability on reported cases.',
+      'Build collaboration between parents, teachers and community leaders.',
+      'Introduce safeguarding policies and conflict-resolution training in every school.',
+    ],
+  },
+]

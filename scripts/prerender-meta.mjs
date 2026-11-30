@@ -10,6 +10,7 @@ import { brand, sectors } from '../src/data/siteContent.js'
 import { serviceLines } from '../src/data/serviceLines.js'
 import { toolkitGuides } from '../src/data/toolkitGuides.js'
 import { insights } from '../src/data/insights.js'
+import { publishedCaseStudies } from '../src/data/caseStudies.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -38,6 +39,9 @@ for (const guide of toolkitGuides) {
 
 for (const sector of sectors) {
   pages.set(`/sectors/${sector.slug}`, { title: `${sector.title}: MEL and evaluation | CLM Consultants Limited`, description: sector.description })
+}
+for (const study of publishedCaseStudies) {
+  pages.set(`/case-studies/${study.slug}`, { title: `${study.title} | CLM Consultants Limited`, description: study.summary })
 }
 for (const insight of insights) {
   pages.set(`/insights/${insight.slug}`, { title: `${insight.title} | CLM Consultants Limited`, description: insight.excerpt })
