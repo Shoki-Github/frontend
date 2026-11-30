@@ -192,6 +192,7 @@ export const aboutContent = {
   founder: {
     name: 'Pantaleon Shoki',
     role: 'Founder & Director',
+    photo: '/pantaleon-shoki.jpg',
     biography: 'Pantaleon is a trained social sector analyst and monitoring, evaluation and learning practitioner with more than 30 years of experience across Tanzania and East Africa. His projects span health, education, water and sanitation, and food security and agriculture. He holds a BA in Economics from the University of Dar es Salaam and an MA in Monitoring and Evaluation from the Open University of Tanzania, and is a PhD candidate in Monitoring, Measurement and Evaluation at EUCLID University. He is a member of the Tanzania Evaluation Association (TanEA), where he serves as Executive Secretary. His work includes leading evaluations, designing national and institutional MEL systems, and building public- and private-sector teams’ capacity to use evidence.',
   },
   team: 'CLM draws on a network of specialists in statistics, data engineering, gender, ESG and sector expertise, assembled for each assignment.',
@@ -274,6 +275,14 @@ export const sectors = [
     guides: ['theory-of-change', 'data-quality-checks'],
     extraLink: { label: 'MEL for Dira 2050', to: '/dira-2050' },
   },
+]
+
+// Tools and networks CLM actually uses. Add an item only when it is used in client work.
+export const toolsAndPartners = [
+  { name: 'KoboToolbox', type: 'Data collection', description: 'Digital surveys and routine monitoring forms, with built-in quality checks.' },
+  { name: 'ODK', type: 'Data collection', description: 'Offline mobile data collection for field teams with limited connectivity.' },
+  { name: 'Power BI', type: 'Dashboards', description: 'Live dashboards and management reports built on your programme data.' },
+  { name: 'Tanzania Evaluation Association (TanEA)', type: 'Professional network', description: 'National network of evaluators; our director serves as Executive Secretary.' },
 ]
 
 export const evaluationMethods = [

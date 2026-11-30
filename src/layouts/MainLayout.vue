@@ -42,7 +42,7 @@ async function logout() {
           <RouterLink v-if="publishedCaseStudies.length >= 2" class="nav-link" to="/case-studies">Case Studies</RouterLink>
           <RouterLink class="nav-link" to="/learn">Training</RouterLink>
           <RouterLink class="nav-link" to="/toolkit">Toolkit</RouterLink>
-          <RouterLink class="nav-link" to="/contact">Contact</RouterLink>
+          <RouterLink class="ml-2 inline-flex min-h-10 items-center rounded-md bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark" to="/contact">Let’s talk</RouterLink>
           <RouterLink v-if="auth.user?.can_manage_consultations || auth.user?.can_manage_content" class="nav-link" to="/admin">Admin</RouterLink>
           <RouterLink v-if="ENABLE_ACCOUNTS && !auth.isAuthenticated" class="nav-link" to="/login">Sign in</RouterLink>
           <button v-else-if="auth.isAuthenticated" class="nav-link text-left" type="button" @click="logout">Sign out</button>
@@ -75,7 +75,7 @@ async function logout() {
           <RouterLink v-if="publishedCaseStudies.length >= 2" class="mobile-menu-link" to="/case-studies">Case Studies</RouterLink>
           <RouterLink class="mobile-menu-link" to="/learn">Training</RouterLink>
           <RouterLink class="mobile-menu-link" to="/toolkit">MEL Toolkit</RouterLink>
-          <RouterLink class="mobile-menu-link" to="/contact">Contact</RouterLink>
+          <RouterLink class="mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-base font-bold text-white transition hover:bg-brand-dark" to="/contact">Let’s talk</RouterLink>
           <RouterLink v-if="auth.user?.can_manage_consultations || auth.user?.can_manage_content" class="mobile-menu-link" to="/admin">Admin</RouterLink>
         </div>
       </nav>

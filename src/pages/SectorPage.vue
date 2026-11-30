@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import PageBanner from '../components/PageBanner.vue'
 import { insights } from '../data/insights'
-import { homeContent, sectors } from '../data/siteContent'
+import { aboutContent, brand, homeContent, sectors } from '../data/siteContent'
 import { toolkitGuides } from '../data/toolkitGuides'
 
 // A sector hub gathers everything CLM has on one sector: the MEL questions
@@ -79,7 +79,25 @@ const otherSectors = computed(() => sectors.filter((s) => s.slug !== sector.valu
         </div>
       </section>
 
-      <section class="bg-white px-5 py-10 lg:px-8">
+      <section class="bg-white px-5 py-14 md:py-16 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+          <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">Get in touch</p>
+          <div class="mt-4 flex flex-col gap-6 rounded-xl border border-[#e5dfcd] bg-paper p-6 sm:flex-row sm:items-center md:p-8">
+            <img class="h-28 w-28 shrink-0 rounded-full object-cover" :src="aboutContent.founder.photo" :alt="`Portrait of ${aboutContent.founder.name}`" width="112" height="112" loading="lazy">
+            <div class="flex-1">
+              <h2 class="text-2xl font-bold text-navy">{{ aboutContent.founder.name }}</h2>
+              <p class="mt-1 text-base font-semibold text-muted">{{ aboutContent.founder.role }}, {{ brand.legalName }}</p>
+              <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-base">
+                <a class="font-semibold text-brand hover:text-brand-dark" :href="`mailto:${brand.email}?subject=${encodeURIComponent(sector.title + ' enquiry')}`">{{ brand.email }}</a>
+                <a class="font-semibold text-brand hover:text-brand-dark" :href="`tel:${brand.phoneNumbers[0].replaceAll(' ', '')}`">{{ brand.phoneNumbers[0] }}</a>
+              </div>
+            </div>
+            <RouterLink class="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark" :to="{ path: '/contact', query: { topic: sector.title } }">Let’s talk</RouterLink>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white px-5 pb-10 lg:px-8">
         <div class="mx-auto max-w-7xl">
           <h2 class="text-base font-bold text-navy">Other sectors</h2>
           <div class="mt-3 flex flex-wrap gap-2">

@@ -131,6 +131,12 @@ function submit(event) {
           >
             Message us on WhatsApp
           </a>
+
+          <div class="mt-8 rounded-xl border-l-4 border-[#c9a227] bg-paper p-5">
+            <h3 class="text-lg font-bold text-navy">Have Terms of Reference or a tender?</h3>
+            <p class="mt-2 text-base leading-7 text-muted">Send us your ToR, RFP or EOI with the submission deadline. We confirm within two working days whether we can bid and, if so, who will lead the work.</p>
+            <a class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md border border-brand px-5 text-sm font-bold text-brand transition hover:bg-brand hover:text-white" :href="`mailto:${brand.email}?subject=${encodeURIComponent('Terms of Reference: [organisation and assignment]')}&body=${encodeURIComponent('Please find our Terms of Reference attached.\n\nOrganisation:\nAssignment:\nSubmission deadline:\nContact person:\n')}`">Email your ToR</a>
+          </div>
         </div>
 
         <form class="rounded-xl border border-[#e5dfcd] bg-white p-5 shadow-[0_12px_36px_rgba(27,42,74,0.07)] md:p-8" @submit.prevent="submit">

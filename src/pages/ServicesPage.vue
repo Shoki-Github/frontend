@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router'
 import MethodsAndSectors from '../components/MethodsAndSectors.vue'
 import PageBanner from '../components/PageBanner.vue'
 import ServiceFaq from '../components/ServiceFaq.vue'
-import { serviceFaqs, specialistOffers } from '../data/siteContent'
+import { serviceFaqs, specialistOffers, toolsAndPartners } from '../data/siteContent'
 import { serviceLines } from '../data/serviceLines'
 
 const route = useRoute()
@@ -47,6 +47,21 @@ onMounted(() => {
             <p class="mt-3 flex-1 text-base leading-7 text-muted">{{ offer.description }}</p>
             <span class="mt-4 text-sm font-bold text-brand">Learn more <span aria-hidden="true">→</span></span>
           </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools-and-partners" class="scroll-mt-24 bg-white px-5 py-14 md:py-16 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">How we deliver</p>
+        <h2 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-navy md:text-4xl">Tools and partners</h2>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-muted">The platforms we use in client work and the professional network we belong to.</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article v-for="tool in toolsAndPartners" :key="tool.name" class="rounded-xl border border-[#e5dfcd] bg-white p-5">
+            <p class="text-xs font-bold uppercase tracking-wide text-brand">{{ tool.type }}</p>
+            <h3 class="mt-2 text-lg font-bold leading-snug text-navy">{{ tool.name }}</h3>
+            <p class="mt-2 text-sm leading-6 text-muted">{{ tool.description }}</p>
+          </article>
         </div>
       </div>
     </section>
