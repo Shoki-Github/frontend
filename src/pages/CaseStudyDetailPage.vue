@@ -57,7 +57,7 @@ const otherStudies = computed(() => publishedCaseStudies.filter((item) => item.s
           </ul>
         </template>
 
-        <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#e5dfcd] pt-6 text-sm font-bold">
+        <div class="tap-links mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-[#e5dfcd] pt-6 text-sm font-bold">
           <span class="text-navy">Services used:</span>
           <RouterLink v-if="service" class="text-brand hover:text-brand-dark" :to="{ name: 'service-detail', params: { slug: service.slug } }">{{ service.title }} →</RouterLink>
           <RouterLink v-if="offer" class="text-brand hover:text-brand-dark" :to="{ path: '/', hash: `#${offer.id}` }">{{ offer.title }} →</RouterLink>

@@ -80,3 +80,15 @@ a {
     margin: 14mm;
   }
 }
+
+/* Phones and touch screens: give small text links a 44px tap area
+   (Apple/Google guidance) without changing how they look. */
+@media (max-width: 767px), (pointer: coarse) {
+  a.text-sm.font-bold.text-brand:not([class*="min-h"]),
+  nav[aria-label="Breadcrumb"] a,
+  .tap-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

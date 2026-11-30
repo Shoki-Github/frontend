@@ -87,7 +87,7 @@ const otherSectors = computed(() => sectors.filter((s) => s.slug !== sector.valu
             <div class="flex-1">
               <h2 class="text-2xl font-bold text-navy">{{ aboutContent.founder.name }}</h2>
               <p class="mt-1 text-base font-semibold text-muted">{{ aboutContent.founder.role }}, {{ brand.legalName }}</p>
-              <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-base">
+              <div class="tap-links mt-2 flex flex-wrap gap-x-5 text-base">
                 <a class="font-semibold text-brand hover:text-brand-dark" :href="`mailto:${brand.email}?subject=${encodeURIComponent(sector.title + ' enquiry')}`">{{ brand.email }}</a>
                 <a class="font-semibold text-brand hover:text-brand-dark" :href="`tel:${brand.phoneNumbers[0].replaceAll(' ', '')}`">{{ brand.phoneNumbers[0] }}</a>
               </div>
