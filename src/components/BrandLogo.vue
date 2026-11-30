@@ -1,7 +1,7 @@
 <template>
   <RouterLink class="inline-flex min-w-0 items-center gap-2 text-white" to="/" aria-label="CLM Consultants Limited home">
     <span class="brand-mark" aria-hidden="true">
-      <img src="/clm-logo%20(2).png" alt="">
+      <img src="/clm-logo.png" alt="">
     </span>
     <span class="brand-wordmark whitespace-nowrap font-bold tracking-tight">CLM Consultants Limited</span>
   </RouterLink>

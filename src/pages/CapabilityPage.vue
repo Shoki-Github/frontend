@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { aboutContent, brand, evaluationMethods, homeContent, sectors, specialistOffers } from '../data/siteContent'
-import { aiServiceGroups } from '../data/aiServices'
+import { aiOpportunities } from '../data/aiOpportunities'
 import { serviceLines } from '../data/serviceLines'
 
 function printStatement() {
@@ -36,6 +36,16 @@ function printStatement() {
         </section>
 
         <section class="mt-7">
+          <h2 class="cap-heading">Signature offers</h2>
+          <ul class="mt-3 grid gap-3 md:grid-cols-2">
+            <li v-for="offer in homeContent.signatureOffers" :key="offer.id" class="cap-item border-l-4 border-l-[#c9a227]">
+              <p class="font-bold text-navy">{{ offer.title }}</p>
+              <p class="mt-1 text-sm leading-6 text-muted">{{ offer.outcome }}</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="mt-7">
           <h2 class="cap-heading">Core services</h2>
           <ul class="mt-3 grid gap-3 md:grid-cols-2">
             <li v-for="service in serviceLines" :key="service.slug" class="cap-item">
@@ -56,13 +66,8 @@ function printStatement() {
         </section>
 
         <section class="mt-7">
-          <h2 class="cap-heading">AI solutions</h2>
-          <ul class="mt-3 grid gap-3 md:grid-cols-2">
-            <li v-for="group in aiServiceGroups" :key="group.id" class="cap-item">
-              <p class="font-bold text-navy">{{ group.title }}</p>
-              <p class="mt-1 text-sm leading-6 text-muted">{{ group.services.map((service) => service.title).join(' · ') }}</p>
-            </li>
-          </ul>
+          <h2 class="cap-heading">AI for MEL</h2>
+          <p class="mt-3 text-sm leading-6 text-muted">{{ aiOpportunities.map((use) => use.title).join(' · ') }}</p>
         </section>
 
         <div class="mt-7 grid gap-7 md:grid-cols-2">

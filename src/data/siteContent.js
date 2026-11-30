@@ -1,7 +1,7 @@
 export const brand = {
   name: 'CLM Consultants Limited',
   legalName: 'CLM Consultants Limited',
-  tagline: 'Building Better Solutions for a Sustainable Future.',
+  tagline: 'Shaping better decisions for a sustainable future.',
   address: 'Dar es Salaam, Tanzania',
   email: 'info@clmconsultants.co.tz',
   directorEmail: 'pshoki@clmconsultants.co.tz',
