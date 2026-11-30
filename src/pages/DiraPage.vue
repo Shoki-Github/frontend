@@ -12,7 +12,7 @@ import { diraAudiences, diraIntro, diraSkills, diraSources, diraSystem } from '.
       <div class="mx-auto max-w-7xl">
         <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">What is changing</p>
         <h2 class="mt-3 text-3xl font-bold tracking-tight text-navy md:text-4xl">A new results system for national development</h2>
-        <p class="mt-4 max-w-4xl text-base leading-7 text-muted md:text-lg md:leading-8">{{ diraIntro.lead }}</p>
+        <p class="mt-4 text-justify text-base leading-7 text-muted md:text-lg md:leading-8">{{ diraIntro.lead }}</p>
         <div class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article v-for="item in diraSystem" :key="item.title" class="rounded-xl border border-[#e5dfcd] bg-paper p-5">
             <h3 class="text-lg font-bold leading-snug text-navy">{{ item.title }}</h3>
