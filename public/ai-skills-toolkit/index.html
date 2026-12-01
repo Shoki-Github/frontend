@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Skills Toolkit for Dira 2050 and Agenda 2063 | CLM Consultants Limited</title>
+<meta name="description" content="Free CLM toolkit: seven practical AI skills for Dira 2050 and Agenda 2063 work, a bilingual prompt library, ministry-by-ministry prompts, a 30-day plan and an impact log. English and Kiswahili.">
+<link rel="canonical" href="https://clmconsultants.co.tz/ai-skills-toolkit/">
+<meta property="og:title" content="CLM AI Skills Toolkit">
+<meta property="og:description" content="Seven practical AI skills for Dira 2050 and Agenda 2063 work, in English and Kiswahili.">
+<meta property="og:image" content="https://clmconsultants.co.tz/og-clm.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: CLM Consultants brand (navy, single teal accent, gold for rules and highlights only). Navy hero band, sticky section tabs, one section at a time. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F7F3E8; --line:#E5DFCD;
+  --fg:#1B2A4A; --muted:#56627A; --accent:#0F7C7A; --accent-ink:#FFFFFF;
+  --gold:#C9A227; --mark:#8A6A0E; --mark-soft:#F6EDCC; --good:#1F7A3E;
+  --band:#1B2A4A; --band-fg:#FFFFFF; --band-muted:#C9D1E0;
+  --display:"Inter", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1626; --surface:#152036; --sunk:#1B2842; --line:#2B3A58;
+  --fg:#E8ECF4; --muted:#A5AFC4; --accent:#45BDBA; --accent-ink:#0B1424;
+  --gold:#D9B642; --mark:#E2C25E; --mark-soft:#3A3219; --good:#5FCB85;
+  --band:#1B2A4A; --band-fg:#FFFFFF; --band-muted:#C9D1E0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#152036; --sunk:#1B2842; --line:#2B3A58;
+  --fg:#E8ECF4; --muted:#A5AFC4; --accent:#45BDBA; --accent-ink:#0B1424;
+  --gold:#D9B642; --mark:#E2C25E; --mark-soft:#3A3219; --good:#5FCB85;
+  --band:#1B2A4A; --band-fg:#FFFFFF; --band-muted:#C9D1E0; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--body);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.hero{margin-top:1.5rem;background:var(--band);color:var(--band-fg);border-radius:12px;border-bottom:4px solid var(--gold);
+  padding:clamp(1.75rem,5vw,3rem) clamp(1.25rem,4vw,2.75rem);display:grid;gap:1.1rem}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:var(--band-fg)}
+.hero .lede{font-size:1.15rem;color:var(--band-muted)}
+.clock{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.85rem;color:var(--band-muted);border-top:1px solid rgba(255,255,255,.18);padding-top:1rem}
+.clock b{color:var(--band-fg);font-weight:600}
+.byline{font-size:.85rem;color:var(--band-muted)}
+.byline b{color:var(--band-fg)}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:.25rem;overflow-x:auto;padding-block:.6rem;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.85rem;padding:.3rem .7rem;border-radius:999px}
+nav.toc a:hover{color:var(--fg);background:var(--sunk)}
+nav.toc a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+section.view{border-bottom:none;scroll-margin-top:4rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1.25rem}
+.pager a{text-decoration:none;font-weight:600;font-size:.9rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:6px;color:var(--accent);background:var(--surface)}
+.pager a:hover{border-color:var(--accent)}
+.pager a small{display:block;font-weight:400;font-size:.7rem;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pager .next{margin-left:auto;text-align:right}
+
+section{padding-block:3rem;border-bottom:1px solid var(--line);display:grid;gap:1.5rem}
+section > header{display:grid;gap:.5rem}
+
+/* Source note */
+.source{background:var(--sunk);border-radius:10px;padding:1.25rem;display:grid;gap:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-size:.8rem;padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
+button.chip{cursor:pointer;font-family:var(--body)}
+button.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* Skill ladder */
+.ladder{display:grid;gap:0;border-top:1px solid var(--line)}
+.rung{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 8.5rem;gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--line);align-items:start}
+.rung .lvl{font-family:var(--mono);font-size:.8rem;color:var(--accent);padding-top:.2rem}
+.rung .body{display:grid;gap:.35rem;min-width:0}
+.rung .save{text-align:right;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.rung .save b{display:block;font-size:1.35rem;color:var(--mark);font-family:var(--display);font-weight:800}
+.tools{font-size:.8rem;color:var(--muted)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.6rem;margin-top:.35rem}
+.ex > div{background:var(--sunk);border-radius:6px;padding:.6rem .75rem;display:grid;gap:.2rem;min-width:0}
+.ex p{font-size:.88rem}
+.ex-h{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ex-h.au{color:var(--mark)}
+.ex .lnk{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.35rem;margin-top:.15rem}
+.ex .lnk b{color:var(--fg);font-weight:600}
+.ex > .both{grid-column:1/-1;background:var(--surface);border:1px solid var(--accent)}
+.both-h{color:var(--fg)}
+.sdgs{display:flex;flex-wrap:wrap;gap:.3rem}
+.sdg{font-family:var(--mono);font-size:.7rem;padding:.12rem .45rem;border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--fg)}
+.sdg i{font-style:normal;color:var(--muted);font-family:var(--body)}
+@media (max-width:620px){.rung{grid-template-columns:2.4rem minmax(0,1fr)}.rung .save{grid-column:2;text-align:left}.rung .save b{display:inline;margin-right:.4rem}}
+
+/* Prompt library */
+.filters{display:grid;gap:.6rem}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem;display:grid;gap:.7rem;align-content:start;min-width:0}
+.card .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.mins{font-family:var(--mono);font-size:.75rem;background:var(--mark-soft);color:var(--fg);padding:.1rem .5rem;border-radius:4px}
+pre.prompt{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--sunk);padding:.85rem;border-radius:6px;max-height:16rem;overflow:auto}
+.btn{font-family:var(--body);font-size:.85rem;font-weight:600;cursor:pointer;border-radius:6px;padding:.45rem .9rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);justify-self:start}
+.btn.ghost{background:transparent;color:var(--accent)}
+.empty{color:var(--muted);font-style:italic}
+.use,.check{font-size:.85rem;color:var(--muted)}
+.use b,.check b{color:var(--fg);font-weight:600}
+.check{border-left:3px solid var(--gold);padding-left:.6rem}
+.dira{color:var(--mark)}
+
+/* Dira 2050 Pareto */
+.chain{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--mono);font-size:.78rem}
+.chain span{background:var(--sunk);padding:.3rem .6rem;border-radius:4px}
+.chain i{color:var(--muted);font-style:normal}
+.bars{display:grid;gap:.55rem}
+.bar{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 4.5rem;gap:.75rem;align-items:center;font-size:.9rem}
+.bar .track{background:var(--sunk);border-radius:4px;height:1.1rem;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--muted);border-radius:4px}
+.bar.core .fill{background:var(--accent)}
+.bar .v{font-family:var(--mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4rem}.bar .track{grid-column:1/-1;grid-row:2}}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem;display:grid;gap:.6rem;align-content:start}
+.tier.core{border-color:var(--accent);border-width:2px}
+.tier ol,.tier ul{margin:0;padding-left:1.2rem;display:grid;gap:.4rem;font-size:.92rem}
+.verdict{background:var(--mark-soft);border-radius:10px;padding:1.1rem;display:grid;gap:.5rem}
+.note{font-size:.8rem;color:var(--muted)}
+
+/* Sprint */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem}
+.week{border-top:3px solid var(--accent);padding-top:.8rem;display:grid;gap:.5rem;align-content:start}
+.week ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.92rem}
+.week .out{font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.5rem}
+
+/* Impact log */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+td input{width:100%;font:inherit;background:transparent;color:var(--fg);border:1px solid transparent;border-radius:4px;padding:.25rem .35rem}
+td input:hover,td input:focus{border-color:var(--line);background:var(--bg)}
+td input[type=number]{text-align:right;font-family:var(--mono)}
+.x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.totals{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:baseline}
+.total b{font-family:var(--display);font-size:2.2rem;font-weight:800;color:var(--mark);display:block;line-height:1}
+.total span{font-size:.8rem;color:var(--muted)}
+.pitch{display:grid;gap:.6rem}
+textarea{width:100%;min-height:9rem;font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.8rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* Workshop + guardrails */
+.agenda{display:grid;gap:0;border-top:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding-block:.75rem;border-bottom:1px solid var(--line)}
+.slot .t{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem 2rem}
+.rule{display:grid;gap:.25rem}
+.rule h3{font-size:1rem}
+footer{padding-block:2rem 3rem;font-size:.85rem;color:var(--muted);border-top:3px solid var(--gold);display:grid;gap:.5rem}
+footer strong{color:var(--fg)}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:.5rem 1rem;border-radius:6px;font-size:.85rem;z-index:20}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--accent)}}
+
+/* Wizara na Taasisi */
+.mda-tool{background:var(--sunk);border-radius:12px;padding:1.25rem;display:grid;gap:.7rem}
+.mda-tool select{font:inherit;font-size:1rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;max-width:100%}
+.mda-detail{display:grid;gap:.35rem;font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.85rem}
+.mda-detail b{font-weight:600}
+.mda-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1rem}
+.mda{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.45rem;align-content:start;min-width:0}
+.mda h3{font-size:1rem}
+.mda .inst{font-size:.85rem;color:var(--muted)}
+.mda .lnk{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.35rem}
+.mda .lnk b,.mda .ai b{color:var(--fg);font-weight:600}
+.mda .ai{font-size:.85rem}
+.inst-list{font-size:.85rem;border-top:1px dashed var(--line);padding-top:.4rem}
+.inst-list summary{cursor:pointer;color:var(--accent);font-weight:600}
+.inst-list ul{margin:.4rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem;max-height:14rem;overflow:auto}
+.unsure{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:var(--mark-soft);color:var(--mark);padding:.05rem .35rem;border-radius:3px}
+.dir{display:grid;gap:.8rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.dir header{display:grid;gap:.35rem}
+.dir-filters{display:flex;flex-wrap:wrap;gap:.6rem}
+.dir-filters input,.dir-filters select{font:inherit;font-size:.95rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem;min-width:0;flex:1 1 200px;max-width:100%}
+.dir .tablewrap{max-height:32rem;overflow:auto}
+.dir-table{min-width:700px}
+.dir-table th{position:sticky;top:0;background:var(--surface)}
+.lang{margin-left:auto;position:sticky;right:0;z-index:1;box-shadow:-10px 0 10px var(--bg);display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.06em;padding:.3rem .7rem;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow" data-i18n="k1">CLM Consultants Limited · AI skills toolkit</span>
+  <h1 data-i18n="k2">From Vision to evidence, faster.</h1>
+  <p class="lede" data-i18n="k3">Seven practical AI skills for Dira 2050 and Agenda 2063 work: a prompt library you can copy today, a 30-day sprint, and an impact log that turns hours saved into proof for clients and for your next promotion.</p>
+  <div class="clock"><span data-i18n="x1">Unit of progress: <b>minutes saved per week</b></span><span data-i18n="x2">Target after 30 days: <b>5+ hours a week</b></span><span data-i18n="x3">Standard: <b>every figure checked</b></span></div>
+  <p class="byline" data-i18n="k4">Prepared by <a href="/" style="color:inherit"><b>CLM Consultants Limited</b></a>, Dar es Salaam · Shaping better decisions for a sustainable future</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#ladder" data-i18n="k5">Skill ladder</a><a href="#dira" data-i18n="k6">Dira 2050 focus</a><a href="#ministries" data-i18n="k7">Ministries &amp; Institutions</a><a href="#prompts" data-i18n="k8">Prompt library</a><a href="#sprint" data-i18n="k9">30-day sprint</a><a href="#impact" data-i18n="k10">Impact log</a><a href="#workshop" data-i18n="k11">Client workshop</a><a href="#guardrails" data-i18n="k12">Guardrails</a>
+  <div class="lang" id="langSwitch" role="group" aria-label="Language / Lugha"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="sw" aria-pressed="false" lang="sw">SW</button></div>
+</nav>
+
+<section id="ladder">
+  <header><span class="eyebrow" data-i18n="k13">Skill ladder</span><h2 data-i18n="k14">Seven skills, climbed in order</h2><p class="muted" data-i18n="k15">Each level builds on the one before. Time savings are typical ranges for knowledge workers; your impact log will give the real number.</p></header>
+  <div class="ladder" id="ladderList"></div>
+</section>
+
+<section id="dira">
+  <header><span class="eyebrow" data-i18n="k16">Dira 2050 focus · first principles + Pareto</span><h2 data-i18n="k17">The four skills that carry 80% of the value</h2>
+  <p class="muted" data-i18n="k18">Start from what a client actually pays for in Dira 2050 work, not from the list of AI tools.</p></header>
+
+  <div style="display:grid;gap:.6rem">
+    <h3 data-i18n="k19">1. Break it down to the fundamentals</h3>
+    <p data-i18n="k20">A government agency, development partner or company pays a consultant for one thing: <strong>a credible decision document, delivered on time</strong>. Dira 2050 doesn't change that. It changes the frame every document must connect to: 3 pillars, 5 drivers, and the targets in the Five-Year Development Plans. Saying a project is "aligned to Dira" doesn't create demand. Showing evidence of how it moves an outcome does.</p>
+    <div class="chain" aria-label="Value chain of a Dira 2050 assignment"><span data-i18n="x4">Frame the question</span><i>→</i><span data-i18n="x5">Find &amp; verify evidence</span><i>→</i><span data-i18n="x6">Analyse the data</span><i>→</i><span data-i18n="x7">Write the decision document</span><i>→</i><span data-i18n="x8">Measure the results</span></div>
+    <p class="muted" data-i18n="k21">Every assignment is made of these five primitive tasks. An AI skill matters only if it makes one of them faster <em>without</em> making it less credible.</p>
+  </div>
+
+  <div style="display:grid;gap:.8rem">
+    <h3 data-i18n="k22">2. Find the 20%: where the hours go, and where AI cuts them</h3>
+    <p class="muted" data-i18n="k23">Illustrative split for a typical MEL or consulting assignment. AI cut = share of that time a trained user can save. Replace with your own impact log numbers.</p>
+    <div class="bars">
+      <div class="bar core"><span><span data-i18n="x12">Writing &amp; drafting</span><br><span class="note" data-i18n="x13">35% of time × 50% cut</span></span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">17.5 h</span></div>
+      <div class="bar core"><span><span data-i18n="x14">Research &amp; evidence</span><br><span class="note" data-i18n="x15">20% × 50%</span></span><div class="track"><div class="fill" style="width:57%"></div></div><span class="v">10.0 h</span></div>
+      <div class="bar core"><span><span data-i18n="x16">Data &amp; indicators</span><br><span class="note" data-i18n="x17">20% × 40%</span></span><div class="track"><div class="fill" style="width:46%"></div></div><span class="v">8.0 h</span></div>
+      <div class="bar"><span><span data-i18n="x18">Meetings &amp; coordination</span><br><span class="note" data-i18n="x19">15% × 40%</span></span><div class="track"><div class="fill" style="width:34%"></div></div><span class="v">6.0 h</span></div>
+      <div class="bar"><span><span data-i18n="x20">Admin</span><br><span class="note" data-i18n="x21">10% × 30%</span></span><div class="track"><div class="fill" style="width:17%"></div></div><span class="v">3.0 h</span></div>
+    </div>
+    <p data-i18n="k24">Hours saved per 100 working hours: 17.5 + 10 + 8 + 6 + 3 = <strong>44.5 h</strong>. The top three tasks give 35.5 h, which is <strong>80% of all the savings</strong>. Briefing is the skill that makes all three work, so it goes first.</p>
+  </div>
+
+  <div class="tiers">
+    <div class="tier core"><span class="eyebrow" data-i18n="k25">Core 20% · learn now</span><h3 data-i18n="k26">Gives you about 80% of the value</h3>
+      <ol><li data-i18n="k27"><b>Brief with a Dira context pack</b>: pillars, drivers and confirmed targets pasted into every chat, so answers stay on-frame and don't invent statistics.</li>
+      <li data-i18n="k28"><b>Write decision documents</b>: proposals, policy briefs, executive summaries, in English and formal Kiswahili.</li>
+      <li data-i18n="k29"><b>Research and verify</b>: cited desk reviews from NBS, BoT and the Planning Commission, plus a fact and arithmetic check on every number.</li>
+      <li data-i18n="k30"><b>Turn data into indicators</b>: Kobo or Excel data to tables, indicator narratives and results frameworks linked to Dira.</li></ol></div>
+    <div class="tier"><span class="eyebrow" data-i18n="k31">Next · after 30 days</span><h3 data-i18n="k32">Makes the core skills repeatable</h3>
+      <ul><li data-i18n="k33"><b>Packaged workflows</b>: one "Dira proposal assistant" and one "MEL report assistant" for the whole team.</li>
+      <li data-i18n="k34"><b>One automation</b>: Kobo submission → checked → summary to the field lead.</li></ul></div>
+    <div class="tier"><span class="eyebrow" data-i18n="k35">Later · only once the core works</span><h3 data-i18n="k36">Worth it only once the basics are solid</h3>
+      <ul><li data-i18n="k37"><b>AI agents</b> for multi-step research.</li><li data-i18n="k38">Image and video tools for communications.</li></ul>
+      <p class="note" data-i18n="k39">An agent that runs on bad briefs and unverified sources produces wrong answers faster.</p></div>
+  </div>
+
+  <div class="verdict">
+    <span class="eyebrow" data-i18n="k40">Challenge test</span>
+    <p data-i18n="k41"><strong>Biggest risk: speed without verification.</strong> AI tools confidently produce Tanzanian statistics that are not real. Even the official targets need care: 118 million people × USD 7,000 is about USD 826 billion, not USD 1 trillion, so a brief that quotes both must explain the gap. That is why "research and verify" is a core skill, not an extra.</p>
+    <p data-i18n="k42"><strong>Verdict:</strong> go ahead with the four core skills. Don't start with agents or automation; they make errors in the core work spread faster.</p>
+    <p data-i18n="k43"><strong>Smallest test:</strong> on your next proposal, time each section with and without the Dira prompts in the <a href="#prompts">Prompt library</a>. If you don't save at least 30% with zero factual errors found at review, fix the briefs before adding new tools.</p>
+  </div>
+  <p class="note" data-i18n="k44">Dira 2050 facts: Tanzania Development Vision 2050, National Planning Commission, 2025. Time shares and AI cut rates are working assumptions, not measurements.</p>
+</section>
+
+<section id="ministries">
+  <header><span class="eyebrow" data-i18n="k45">Ministries &amp; Institutions · 27 ministries and offices</span><h2 data-i18n="k46">These skills for every ministry and its institutions</h2>
+  <p class="muted" data-i18n="k47">Every ministry does the same five core tasks: frame the question, find evidence, analyse data, write decision documents and measure results. What changes is the sector, the institutions and the goals each one serves. Pick a ministry to get a ready-made prompt.</p></header>
+
+  <div class="mda-tool">
+    <label for="mdaSelect" class="eyebrow" data-i18n="k48">Choose a ministry</label>
+    <select id="mdaSelect"></select>
+    <div id="mdaDetail" class="mda-detail"></div>
+    <label for="mdaTask" class="eyebrow" data-i18n="k49">What do you want to do?</label>
+    <select id="mdaTask">
+      <option data-i18n="k50">draft a quarterly implementation report</option>
+      <option data-i18n="k51">draft a 2-page policy brief</option>
+      <option data-i18n="k52">design a results framework with indicators</option>
+      <option data-i18n="k53">analyse the data I provide and give leaders the 3 key points</option>
+      <option data-i18n="k54">carry out a desk review with sources</option>
+    </select>
+    <pre class="prompt" id="mdaPrompt"></pre>
+    <button class="btn" type="button" data-copy="mdaPrompt" data-i18n="k55">Copy prompt</button>
+  </div>
+
+  <div class="filters"><div class="chips" id="mdaFilter" role="group" aria-label="Filter by pillar"></div></div>
+  <div class="mda-grid" id="mdaGrid"></div>
+
+  <div class="dir" id="directory">
+    <header><span class="eyebrow" data-i18n="k56">Full directory</span><h3 data-i18n="k57">Every institution on the Government Portal, with its parent ministry</h3>
+    <p class="muted" data-i18n="k58">Search by name or acronym, or filter by ministry and type. Institution names are shown as the portal lists them.</p></header>
+    <div class="dir-filters">
+      <input id="dirSearch" type="search" placeholder="Search, e.g. TANESCO, water, board…" aria-label="Search institutions">
+      <select id="dirParent" aria-label="Filter by ministry"></select>
+      <select id="dirType" aria-label="Filter by type"></select>
+    </div>
+    <p class="note" id="dirCount"></p>
+    <div class="tablewrap"><table class="dir-table"><thead><tr><th data-i18n="k59">Institution</th><th data-i18n="k60">Type</th><th data-i18n="k61">Parent ministry</th><th data-i18n="k62">Website</th></tr></thead><tbody id="dirBody"></tbody></table></div>
+  </div>
+  <p class="note" data-i18n="k63">Source: Government Portal, tanzania.go.tz/directories/mdas (read 1 December 2026). The directory holds 261 unique institutions after removing 23 duplicate listings. The portal does not show parent ministries, so the institution-to-ministry matching is CLM's own analysis; entries marked "verify" are less certain. The portal list is incomplete (for example, it lists only 16 of Tanzania's local government authorities) and includes some bodies that have since merged or closed. Links to Agenda 2063 and the SDGs are CLM's analysis. Institutions on the cards above are examples only.</p>
+</section>
+
+<section id="prompts">
+  <header><span class="eyebrow" data-i18n="k64">Prompt library</span><h2 data-i18n="k65">Copy, fill the [brackets], run</h2><p class="muted" data-i18n="k66">Works in Claude, ChatGPT, Gemini or Copilot. Filter by skill or by the role of the person you are coaching.</p></header>
+  <div class="filters">
+    <div class="chips" id="skillFilter" role="group" aria-label="Filter by skill"></div>
+    <div class="chips" id="roleFilter" role="group" aria-label="Filter by role"></div>
+  </div>
+  <div class="prompts" id="promptGrid"></div>
+</section>
+
+<section id="sprint">
+  <header><span class="eyebrow" data-i18n="k67">30-day sprint</span><h2 data-i18n="k68">Twenty minutes a day, four weekly outputs</h2></header>
+  <div class="weeks">
+    <div class="week"><span class="eyebrow" data-i18n="k69">Week 1</span><h3 data-i18n="k70">Talk to AI properly</h3>
+      <ul><li data-i18n="k71">List your 10 most repeated tasks and time each one.</li><li data-i18n="k72">Write a reusable "about me and my work" context block.</li><li data-i18n="k73">Use the Brief Builder prompt on 3 real tasks.</li></ul>
+      <p class="out" data-i18n="k74">Output: task list with baseline minutes</p></div>
+    <div class="week"><span class="eyebrow" data-i18n="k75">Week 2</span><h3 data-i18n="k76">Write and research faster</h3>
+      <ul><li data-i18n="k77">Draft every email, memo and report section with AI first.</li><li data-i18n="k78">Run one research question through Perplexity or Gemini with sources.</li><li data-i18n="k79">Keep one before/after sample.</li></ul>
+      <p class="out" data-i18n="k80">Output: 2 before/after samples</p></div>
+    <div class="week"><span class="eyebrow" data-i18n="k81">Week 3</span><h3 data-i18n="k82">Build one workflow</h3>
+      <ul><li data-i18n="k83">Pick the most repeated task from week 1.</li><li data-i18n="k84">Turn it into a saved prompt, Project or custom GPT with your templates.</li><li data-i18n="k85">Hand it to a colleague and see if it works for them.</li></ul>
+      <p class="out" data-i18n="k86">Output: one reusable workflow</p></div>
+    <div class="week"><span class="eyebrow" data-i18n="k87">Week 4</span><h3 data-i18n="k88">Automate and show it</h3>
+      <ul><li data-i18n="k89">Connect one trigger to one action (form → summary → email).</li><li data-i18n="k90">Fill the impact log with real minutes.</li><li data-i18n="k91">Present the result to your manager or client.</li></ul>
+      <p class="out" data-i18n="k92">Output: impact log + 1-page promotion case</p></div>
+  </div>
+</section>
+
+<section id="impact">
+  <header><span class="eyebrow" data-i18n="k93">Impact log</span><h2 data-i18n="k94">Turn minutes into a case for promotion</h2><p class="muted" data-i18n="k95">Example rows are filled in. Replace them with your own tasks. Saved in this browser only.</p></header>
+  <div class="tablewrap"><table>
+    <thead><tr><th data-i18n="k96">Task</th><th class="num" data-i18n="k97">Before (min)</th><th class="num" data-i18n="k98">With AI (min)</th><th class="num" data-i18n="k99">Times / month</th><th class="num" data-i18n="k100">Hours saved / mo</th><th></th></tr></thead>
+    <tbody id="logBody"></tbody>
+  </table></div>
+  <div class="row"><button class="btn ghost" id="addRow" type="button" data-i18n="k101">Add a task</button><button class="btn ghost" id="resetRows" type="button" data-i18n="k102">Restore examples</button></div>
+  <div class="totals">
+    <div class="total"><b id="tHours">0</b><span data-i18n="x9">hours saved per month</span></div>
+    <div class="total"><b id="tDays">0</b><span data-i18n="x10">working days back per year</span></div>
+    <div class="total"><b id="tPct">0%</b><span data-i18n="x11">less time on these tasks</span></div>
+  </div>
+  <div class="pitch">
+    <h3 data-i18n="k103">Your promotion paragraph</h3>
+    <p class="muted" data-i18n="k104">Paste into a performance review, appraisal form or salary conversation. Edit the bracketed parts.</p>
+    <textarea id="pitch" aria-label="Generated promotion paragraph" readonly></textarea>
+    <button class="btn" id="copyPitch" type="button" data-i18n="k105">Copy paragraph</button>
+  </div>
+</section>
+
+<section id="workshop">
+  <header><span class="eyebrow" data-i18n="k106">Client workshop</span><h2 data-i18n="k107">A 3-hour session you can run for any team</h2><p class="muted" data-i18n="k108">Everyone brings a laptop and one real task. Nobody leaves without a saved workflow.</p></header>
+  <div class="agenda">
+    <div class="slot"><span class="t">0:00–0:20</span><div><h3 data-i18n="k109">Time audit</h3><p class="muted" data-i18n="k110">Each person lists 10 repeated tasks with minutes and frequency. Pick the top 3 by total time.</p></div></div>
+    <div class="slot"><span class="t">0:20–0:50</span><div><h3 data-i18n="k111">The brief, not the question</h3><p class="muted" data-i18n="k112">Live demo: a lazy prompt next to a full brief (role, context, task, format, example). Everyone rewrites one prompt.</p></div></div>
+    <div class="slot"><span class="t">0:50–1:30</span><div><h3 data-i18n="k113">Hands-on: writing and research</h3><p class="muted" data-i18n="k114">Draft a real email, report section or proposal paragraph. Verify one research answer against its sources.</p></div></div>
+    <div class="slot"><span class="t">1:30–1:45</span><div><h3 data-i18n="k115">Break</h3></div></div>
+    <div class="slot"><span class="t">1:45–2:30</span><div><h3 data-i18n="k116">Build a workflow</h3><p class="muted" data-i18n="k117">Turn the top task into a saved Project or custom assistant with templates and a checklist.</p></div></div>
+    <div class="slot"><span class="t">2:30–2:50</span><div><h3 data-i18n="k118">Guardrails</h3><p class="muted" data-i18n="k119">What never goes into a public AI tool, how to check facts, when to tell people AI helped.</p></div></div>
+    <div class="slot"><span class="t">2:50–3:00</span><div><h3 data-i18n="k120">Commit</h3><p class="muted" data-i18n="k121">Each person writes their week-1 sprint plan and the baseline minutes for their impact log.</p></div></div>
+  </div>
+</section>
+
+<section id="guardrails">
+  <header><span class="eyebrow" data-i18n="k122">Guardrails</span><h2 data-i18n="k123">Fast, and still trusted</h2></header>
+  <div class="rules">
+    <div class="rule"><h3 data-i18n="k124">Protect the data</h3><p class="muted" data-i18n="k125">No client names, personal data, salaries or unpublished results in consumer tools. Use your organisation's approved workspace, or anonymise first.</p></div>
+    <div class="rule"><h3 data-i18n="k126">Check every fact</h3><p class="muted" data-i18n="k127">AI writes confidently even when wrong. Numbers, citations, laws and names get checked against the source before anything leaves your desk.</p></div>
+    <div class="rule"><h3 data-i18n="k128">You own the output</h3><p class="muted" data-i18n="k129">AI drafts, you decide. Read everything you send. Your name is on it, and so is your judgement.</p></div>
+    <div class="rule"><h3 data-i18n="k130">Be open about it</h3><p class="muted" data-i18n="k131">Follow your employer's and client's AI policy. When AI did a large part of a deliverable, say so.</p></div>
+  </div>
+</section>
+
+<footer><p data-i18n="k132"><strong>CLM Consultants Limited</strong> · Monitoring, evaluation and learning · Dar es Salaam, Tanzania</p><p data-i18n="k133">Dira 2050: Tanzania Development Vision 2050, National Planning Commission, 2025. Agenda 2063: African Union, with its Second Ten-Year Implementation Plan (2024–2033). Check figures against the official texts before quoting them. Time-saved figures are typical estimates; your own log is the real measure.</p></footer>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const SKILLS=[
+ {id:"brief",name:"Brief like a manager",theme:"AI for Work",save:"30–60",desc:"Give AI a role, context, task, format and an example. This one habit fixes most bad answers.",tools:"Claude · ChatGPT · Gemini · Copilot",
+  dira:"Paste the Dira context pack, then ask: “Map our youth agribusiness programme in Mbeya to the right pillar and driver, and explain the causal link in three steps.”",
+  au:"Add a context block with Agenda 2063’s 7 aspirations and the Second Ten-Year Implementation Plan (2024–2033), then ask which aspiration and goal a regional trade study serves."},
+ {id:"write",name:"Write and edit at speed",theme:"AI for Work",save:"90–180",desc:"First drafts of emails, reports, proposals and minutes in minutes. You edit instead of starting from blank.",tools:"Claude · ChatGPT · Copilot in Word/Outlook",
+  dira:"A 2-page policy brief for a ministry on post-harvest losses (Pillar 1, integrated logistics driver), in English and formal Kiswahili.",
+  au:"A concept note for a continental or development-partner call showing how a Tanzanian women’s enterprise project contributes to Aspiration 6 (people-driven development, women and youth)."},
+ {id:"research",name:"Research with sources",theme:"AI for Work",save:"60–150",desc:"Ask questions that return cited answers, then check the citations. Literature scans, market scans, policy summaries.",tools:"Perplexity · Gemini Deep Research · Claude",
+  dira:"A cited desk review of electricity cost and reliability for productive use (energy driver) from NBS, EWURA and Ministry of Energy sources, flagging where fiscal and calendar years are mixed.",
+  au:"A scan of AfCFTA implementation in Tanzania: tariff schedules, rules of origin and trade figures, checked against national trade statistics."},
+ {id:"data",name:"Analyse data in plain language",theme:"AI Workflows",save:"60–120",desc:"Upload a spreadsheet, ask for cleaning, tables, charts and the three things a manager must know.",tools:"ChatGPT · Claude · Copilot in Excel",
+  dira:"Turn a Kobo household survey into Pillar 2 indicators (school attendance, health access) by region and sex, with data-quality flags.",
+  au:"Line up Tanzania’s figures in the AU’s continental Agenda 2063 progress report against national data, and flag every indicator where the two disagree."},
+ {id:"workflow",name:"Package repeat work as workflows",theme:"AI Workflows",save:"120–240",desc:"Save your best prompt with templates and checklists as a Project, custom GPT or Gem that the whole team can reuse.",tools:"Claude Projects · Custom GPTs · Gemini Gems",
+  dira:"A “Dira alignment assistant”: a Claude Project holding the Vision text, the Five-Year Development Plan and your proposal template, used for every bid.",
+  au:"A “plan crosswalk assistant” that maps any national or sector plan’s targets to Agenda 2063 goals, Dira 2050 and the SDGs in one table."},
+ {id:"automate",name:"Automate the hand-offs",theme:"AI Automations",save:"120–300",desc:"Connect a trigger to an action: a form reply becomes a summary, a meeting becomes minutes and tasks, an inbox gets triaged.",tools:"Zapier · Make · Power Automate · n8n",
+  dira:"Field submissions in Kobo → automatic data checks → Google Sheet → quarterly dashboard for a council plan linked to Dira 2050.",
+  au:"A monthly watch on AU and AfCFTA Secretariat publications: new documents summarised and sent to your inbox, ready for proposals."},
+ {id:"agent",name:"Delegate to AI agents",theme:"AI Agents / AI Employees",save:"180+",desc:"Give an agent a goal, tools and limits, and review its work like a junior colleague's. Research, inbox, coding and reporting agents.",tools:"Claude · ChatGPT agent · Codex · Copilot agents",
+  dira:"An agent builds a sourced funder landscape for climate resilience work (Pillar 3) in Tanzania, and stops before contacting anyone.",
+  au:"An agent drafts a gap analysis of Dira 2050 against Agenda 2063’s 20 goals, listing sources and what it could not verify, for your review."}
+];
+// Cross-framework links: each Dira example → Agenda 2063; each Agenda 2063 example → Dira 2050; both → SDGs
+const LINKS={
+ brief:{dira:{to:"Aspiration 1 · Goal 5 Modern agriculture; Goal 18 Engaged and empowered youth",sdg:[["2","Zero hunger"],["8","Decent work and economic growth"]]},
+        au:{to:"Pillar 1 Competitive economy (4.1.6 Regional and global engagement) · Integrated logistics driver",sdg:[["17","Partnerships (17.11 exports)"],["8","Decent work and economic growth"]]}},
+ write:{dira:{to:"Aspiration 1 · Goal 5 Modern agriculture; Goal 3 Healthy and well-nourished citizens",sdg:[["2","Zero hunger (2.3)"],["12","Responsible consumption (12.3 food loss)"]]},
+        au:{to:"Pillar 1 Inclusive economy · 2050 goal of eradicating extreme poverty, with a focus on women",sdg:[["5","Gender equality"],["8","Decent work and economic growth"]]}},
+ research:{dira:{to:"Aspiration 1 · Goal 10 World-class infrastructure; Goal 4 Transformed economies",sdg:[["7","Affordable and clean energy"],["9","Industry and infrastructure"]]},
+        au:{to:"Pillar 1 (4.1.6 Regional and global engagement) · Integrated logistics driver",sdg:[["17","Partnerships (trade)"],["9","Industry and infrastructure"]]}},
+ data:{dira:{to:"Aspiration 1 · Goal 2 Well-educated citizens; Goal 3 Healthy and well-nourished citizens",sdg:[["4","Quality education"],["3","Good health"]]},
+        au:{to:"Governance foundation · Research and development and Digital transformation drivers (reliable national data)",sdg:[["17","Partnerships (17.18 data capacity)"],["16","Strong institutions"]]}},
+ workflow:{dira:{to:"Aspiration 3 · Goal 12 Capable institutions and transformative leadership",sdg:[["17","Partnerships (17.14 policy coherence)"],["16","Strong institutions"]]},
+        au:{to:"Governance foundation (coherent planning) · all three pillars through the crosswalk",sdg:[["17","Partnerships (17.14 policy coherence)"]]}},
+ automate:{dira:{to:"Aspiration 3 · Goal 12 Capable institutions; Goal 10 infrastructure (digital)",sdg:[["16","Strong institutions (16.6)"],["17","Partnerships (17.18 data)"]]},
+        au:{to:"Digital transformation driver · Pillar 1 (4.1.6 Regional and global engagement)",sdg:[["17","Partnerships"],["9","Industry, innovation and infrastructure"]]}},
+ agent:{dira:{to:"Aspiration 1 · Goal 7 Environmentally sustainable, climate-resilient economies; Aspiration 7 · Goal 20 Africa finances its own development",sdg:[["13","Climate action"],["17","Partnerships (finance)"]]},
+        au:{to:"Governance foundation · all three pillars (national–continental alignment)",sdg:[["17","Partnerships (17.14 policy coherence)"]]}}
+};
+// Combined examples: one piece of work that serves both visions and the SDGs at once
+const BOTH={
+ brief:{text:"Paste one context pack holding Dira 2050, Agenda 2063 and the SDGs, then ask: “For our Southern Highlands avocado export programme, show for each outcome the Dira pillar and driver, the Agenda 2063 goal and the SDG target it serves, with the causal link from farm to AfCFTA market.”",
+  dira:"Pillar 1 Competitive economy · Integrated logistics and Energy (cold chain) drivers",au:"Aspiration 1 · Goal 5 Modern agriculture; Goal 4 Transformed economies; Aspiration 2 · AfCFTA flagship",sdg:[["2","Zero hunger"],["8","Decent work"],["17","Partnerships (17.11 exports)"]]},
+ write:{text:"A bilingual investment brief, “Tanzania as Africa’s food basket”: Dira’s goal of becoming a leading food basket in Africa, Agenda 2063’s modern agriculture goal and AfCFTA market access, built as one causal chain from storage and cold chain to export earnings and rural jobs.",
+  dira:"2050 goal: a leading food basket in Africa · Pillar 1 · Integrated logistics and Energy drivers",au:"Aspiration 1 · Goal 5 Modern agriculture; Goal 10 World-class infrastructure; Aspiration 2 · AfCFTA",sdg:[["2","Zero hunger"],["12","Food loss (12.3)"],["9","Infrastructure"]]},
+ research:{text:"A cited evidence review on solar mini-grids for rural agro-processing: unit cost per kWh, uptime and jobs in Tanzania, compared with what Agenda 2063 sets for continental energy access and climate resilience.",
+  dira:"Energy driver · Pillar 1 Economy · Pillar 3 Climate resilience",au:"Aspiration 1 · Goal 10 Infrastructure (energy); Goal 7 Climate-resilient economies",sdg:[["7","Clean energy"],["13","Climate action"],["8","Decent work"]]},
+ data:{text:"One youth skills and employment dataset (Kobo tracer survey plus labour force data) cleaned once and reported three ways: Dira 2050 and Five-Year Plan indicators, the Agenda 2063 continental report and Tanzania’s SDG Voluntary National Review.",
+  dira:"Pillar 2 Human capabilities · Research and development driver",au:"Aspiration 1 · Goal 2 Skills revolution; Aspiration 6 · Goal 18 Engaged and empowered youth",sdg:[["4","Quality education (4.4)"],["8","Youth employment (8.6)"],["17","Data (17.18)"]]},
+ workflow:{text:"A “triple-alignment assistant” used on every proposal and plan. It returns one table: Outcome | Dira pillar and driver | Agenda 2063 goal | SDG target | Indicator | Data source, and flags any outcome that serves none of them.",
+  dira:"Governance foundation · all three pillars",au:"Aspiration 3 · Goal 12 Capable institutions",sdg:[["17","Policy coherence (17.14)"],["16","Strong institutions"]]},
+ automate:{text:"An integrated reporting pipeline for a ministry or council: Kobo and admin data flow into one sheet tagged with Dira, Agenda 2063 and SDG codes, and each quarter it drafts the national brief plus the continental and SDG report annexes for review.",
+  dira:"Digital transformation driver · Governance foundation",au:"Aspiration 3 · Goal 12 Capable institutions; Goal 10 infrastructure (digital)",sdg:[["17","Data (17.18)"],["16","Effective institutions (16.6)"]]},
+ agent:{text:"An agent drafts a climate-smart agriculture investment pipeline for Tanzania: it screens projects against Dira Pillars 1 and 3, Agenda 2063 Goals 5 and 7, and SDGs 2 and 13, ranks them by evidence of unit economics, lists sources, and stops before contacting any investor.",
+  dira:"Pillar 1 Economy · Pillar 3 Climate resilience · Science and technology driver",au:"Aspiration 1 · Goal 5 Modern agriculture; Goal 7 Climate resilience; Aspiration 7 · Goal 20 Self-financing",sdg:[["2","Zero hunger"],["13","Climate action"],["17","Finance"]]}
+};
+const sdgHtml=l=>`<span class="sdgs">${l.map(([n,t])=>`<span class="sdg" title="SDG ${n}: ${t}">SDG ${n} <i>${t}</i></span>`).join("")}</span>`;
+
+// The 27 ministries and offices listed at tanzania.go.tz/directories/mdas (read 1 December 2026)
+const SDGN={1:"No poverty",2:"Zero hunger",3:"Good health",4:"Quality education",5:"Gender equality",6:"Clean water",7:"Clean energy",8:"Decent work and growth",9:"Industry and infrastructure",10:"Reduced inequalities",11:"Sustainable cities",12:"Responsible consumption",13:"Climate action",14:"Life below water",15:"Life on land",16:"Peace and strong institutions",17:"Partnerships"};
+const CATS={uchumi:"Pillar 1 · Economy",watu:"Pillar 2 · People",mazingira:"Pillar 3 · Environment",vichocheo:"Drivers",utawala:"Governance"};
+const MDAS=[
+ {n:"State House",sw:"Ikulu",cat:"utawala",inst:"PCCB",dira:"Foundation: governance, peace, security and stability",au:"Goal 11 Democratic values; Goal 12 Capable institutions",sdg:[16],ai:"Summaries of implementation reports from all ministries; trend analysis of corruption complaints"},
+ {n:"Vice President's Office",sw:"Ofisi ya Makamu wa Rais",cat:"mazingira",inst:"NEMC",dira:"Pillar 3 Environmental integrity and climate resilience",au:"Goal 7 Environmentally sustainable, climate-resilient economies",sdg:[13,15,6],ai:"Fast reviews of environmental impact assessment (EIA) reports; climate finance project proposals"},
+ {n:"Prime Minister's Office",sw:"Ofisi ya Waziri Mkuu",cat:"utawala",inst:"NEEC, OSHA, TaESA",dira:"Foundation: governance · Pillar 1 Inclusive economy",au:"Goal 12 Capable institutions; Goal 18 Youth",sdg:[8,16,17],ai:"Tracking implementation of government directives; analysis of employment and economic empowerment data"},
+ {n:"Prime Minister's Office – Regional Administration and Local Government (TAMISEMI)",sw:"Ofisi ya Waziri Mkuu — TAMISEMI",cat:"utawala",inst:"Local government authorities, TARURA",dira:"Foundation: governance · Pillar 2 Social services",au:"Goal 12 Capable institutions; Goal 10 Infrastructure",sdg:[11,16,4,3],ai:"Council performance dashboards; school and health facility data analysed by region"},
+ {n:"President's Office – Planning and Investment",sw:"Ofisi ya Rais — Mipango na Uwekezaji",cat:"uchumi",inst:"National Planning Commission, TISEZA",dira:"Whole Vision · Pillar 1 (4.1.4 Business environment and investment climate)",au:"Goal 4 Transformed economies; Goal 20 Africa finances its own development",sdg:[17,8,9],ai:"Crosswalks of sector plans against Dira 2050, Agenda 2063 and the SDGs; investment opportunity summaries"},
+ {n:"President's Office – Public Service Management and Good Governance",sw:"Ofisi ya Rais — Menejimenti ya Utumishi wa Umma na Utawala Bora",cat:"utawala",inst:"e-GA, Public Service Recruitment Secretariat, Tanzania Public Service College",dira:"Foundation: governance · Digital transformation driver",au:"Goal 12 Capable institutions and transformative leadership",sdg:[16],ai:"Guidelines for safe AI use in government; AI skills training for public servants"},
+ {n:"President's Office – Youth Development",sw:"Ofisi ya Rais — Maendeleo ya Vijana",cat:"watu",inst:"Youth employment and empowerment programmes",dira:"Pillar 2 Human capabilities · Pillar 1 Inclusive economy",au:"Goal 18 Engaged and empowered youth",sdg:[8,4],ai:"Analysis of graduate tracer surveys; business plans for youth enterprises"},
+ {n:"Ministry of Finance",sw:"Wizara ya Fedha",cat:"uchumi",inst:"TRA, Treasury Registrar, PPRA",dira:"Pillar 1 (4.1.1 Macroeconomic stability; 4.1.2 Fiscal sustainability; 4.1.3 Innovative financing)",au:"Goal 9 Continental financial institutions; Goal 20 Self-financing",sdg:[17,16],ai:"Budget execution summaries; revenue and expenditure trend analysis"},
+ {n:"Ministry of Industry and Trade",sw:"Wizara ya Viwanda na Biashara",cat:"uchumi",inst:"TBS, BRELA, SIDO, TanTrade",dira:"Pillar 1 (4.1.5 Robust private sector; 4.1.6 Regional and global engagement)",au:"Goal 4 Transformed economies; AfCFTA flagship",sdg:[9,8,17],ai:"AfCFTA market opportunity analysis; export statistics summaries"},
+ {n:"Ministry of Agriculture",sw:"Wizara ya Kilimo",cat:"uchumi",inst:"TARI, NFRA, TFRA, COPRA",dira:"Pillar 1 · Dira target: a leading food basket in Africa",au:"Goal 5 Modern agriculture; Goal 3 Well-nourished citizens",sdg:[2,1,12],ai:"Analysis of harvest and post-harvest loss data; food security early-warning reports"},
+ {n:"Ministry of Livestock and Fisheries",sw:"Wizara ya Mifugo na Uvuvi",cat:"uchumi",inst:"TALIRI, TAFIRI, Tanzania Meat Board",dira:"Pillar 1 Economy · Pillar 3 Sustainable resource use",au:"Goal 5 Modern agriculture; Goal 6 Blue economy",sdg:[2,14,8],ai:"Summaries of fisheries and livestock research; analysis of livestock product export data"},
+ {n:"Ministry of Minerals",sw:"Wizara ya Madini",cat:"uchumi",inst:"Mining Commission, GST, STAMICO",dira:"Pillar 1 Competitive economy · Pillar 3 Sustainable extraction",au:"Goal 4 Transformed economies (value addition)",sdg:[8,9,12],ai:"Production and royalty data analysis; summaries of contracts and value-addition policies"},
+ {n:"Ministry of Natural Resources and Tourism",sw:"Wizara ya Maliasili na Utalii",cat:"mazingira",inst:"TANAPA, TAWA, TFS, Tanzania Tourist Board",dira:"Pillar 3 Environmental integrity · Pillar 1 Economy",au:"Goal 7 Environmental sustainability; Goal 4 Transformed economies",sdg:[15,8,13],ai:"Tourist arrivals and revenue analysis; summaries of conservation research"},
+ {n:"Ministry of Lands, Housing and Human Settlements Development",sw:"Wizara ya Ardhi, Nyumba na Maendeleo ya Makazi",cat:"mazingira",inst:"NHC, National Land Use Planning Commission",dira:"Pillar 3 · Pillar 1 (Investment climate)",au:"Goal 1 High standard of living (housing); Goal 10 Infrastructure",sdg:[11,15,1],ai:"Summaries of land use plans; data analysis of land disputes"},
+ {n:"Ministry of Water",sw:"Wizara ya Maji",cat:"mazingira",inst:"RUWASA, DAWASA, Basin Water Boards",dira:"Pillar 2 Social services · Pillar 3 Resilience",au:"Goal 1 High standard of living; Goal 7 Climate resilience",sdg:[6,13],ai:"Rural water access dashboard; water project data analysis"},
+ {n:"Ministry of Health",sw:"Wizara ya Afya",cat:"watu",inst:"MSD, NHIF, NIMR, TMDA",dira:"Pillar 2 Human capabilities and social development",au:"Goal 3 Healthy and well-nourished citizens",sdg:[3,2],ai:"DHIS2 data analysis; health research summaries for policymakers"},
+ {n:"Ministry of Education, Science and Technology",sw:"Wizara ya Elimu, Sayansi na Teknolojia",cat:"watu",inst:"NECTA, TCU, VETA, COSTECH",dira:"Pillar 2 · Drivers: science and technology; research and development",au:"Goal 2 Well-educated citizens and skills revolution",sdg:[4,9],ai:"Exam results analysed by region and sex; research summaries for policy"},
+ {n:"Ministry of Community Development, Gender, Women and Special Groups",sw:"Wizara ya Maendeleo ya Jamii, Jinsia, Wanawake na Makundi Maalum",cat:"watu",inst:"Institute of Social Work, Community Development Training Institutes",dira:"Pillar 2 · Dira target: eradicate extreme poverty, focusing on women and persons with disabilities",au:"Goal 17 Full gender equality; Aspiration 6",sdg:[5,1,10],ai:"Sex-disaggregated data analysis; monitoring reports for child protection programmes"},
+ {n:"Ministry of Information, Culture, Arts and Sports",sw:"Wizara ya Habari, Utamaduni, Sanaa na Michezo",cat:"watu",inst:"TBC, BASATA, BAKITA, National Sports Council",dira:"Pillar 2 Social development · Pillar 1 Creative economy",au:"Goal 16 African cultural renaissance",sdg:[8,4],ai:"Fast drafting of public statements in formal Kiswahili; creative-sector data analysis"},
+ {n:"Ministry of Energy",sw:"Wizara ya Nishati",cat:"vichocheo",inst:"TANESCO, EWURA, REA, TPDC",dira:"Energy driver · Pillar 3 Clean energy",au:"Goal 10 World-class infrastructure; Goal 7 Climate",sdg:[7,13,9],ai:"Analysis of cost per kWh and supply reliability; summaries of clean cooking research"},
+ {n:"Ministry of Transport",sw:"Wizara ya Uchukuzi",cat:"vichocheo",inst:"TPA, TRC, ATCL, TCAA, LATRA",dira:"Integrated logistics driver · Pillar 1 (4.1.6)",au:"Goal 10 Infrastructure; Single African Air Transport Market",sdg:[9,11],ai:"Port and rail cargo data analysis; cost per tonne-kilometre summaries"},
+ {n:"Ministry of Works",sw:"Wizara ya Ujenzi",cat:"vichocheo",inst:"TANROADS, TBA, TEMESA",dira:"Integrated logistics driver",au:"Goal 10 World-class infrastructure",sdg:[9,11],ai:"Road project progress tracking; summaries of technical inspection reports"},
+ {n:"Ministry of Communication and Information Technology",sw:"Wizara ya Mawasiliano na Teknolojia ya Habari",cat:"vichocheo",inst:"TCRA, TTCL, Tanzania Posts Corporation, ICT Commission",dira:"Digital transformation driver",au:"Goal 10 Infrastructure (digital)",sdg:[9,17],ai:"Drafts of AI and data policies and guidelines; internet access data analysis"},
+ {n:"Ministry of Constitutional and Legal Affairs",sw:"Wizara ya Katiba na Sheria",cat:"utawala",inst:"RITA, Law Reform Commission",dira:"Foundation: governance, peace and stability",au:"Goal 11 Democratic values and justice",sdg:[16],ai:"Comparing laws and drafting reform proposals; summaries of stakeholder submissions"},
+ {n:"Ministry of Foreign Affairs and East African Cooperation",sw:"Wizara ya Mambo ya Nje na Ushirikiano wa Afrika Mashariki",cat:"utawala",inst:"AICC, Centre for Foreign Relations",dira:"Pillar 1 (4.1.6 Regional and global engagement)",au:"Goal 8 United Africa; Goal 19 Major global partner",sdg:[17],ai:"Summaries of regional and international agreements; briefs on economic cooperation opportunities"},
+ {n:"Ministry of Home Affairs",sw:"Wizara ya Mambo ya Ndani ya Nchi",cat:"utawala",inst:"Police Force, Immigration, NIDA",dira:"Foundation: peace, security and stability",au:"Goal 13 Peace, security and stability",sdg:[16],ai:"Crime statistics trend analysis; public service delivery report summaries"},
+ {n:"Ministry of Defence and National Service",sw:"Wizara ya Ulinzi na Jeshi la Kujenga Taifa",cat:"utawala",inst:"TPDF, JKT, Mzinga Corporation",dira:"Foundation: peace, security and stability",au:"Goal 13 Peace and security; Goal 14 Stable and peaceful Africa",sdg:[16,8],ai:"Reports on JKT youth skills training; summaries of non-classified administrative documents only"}
+];
+const TYPE_EN={"Taasisi":"Institute","Mifuko":"Fund","Idara Zinazojitegemea":"Independent department","Mamlaka":"Authority","Wakala":"Executive agency","Bodi":"Board","Mabaraza":"Council","Tume":"Commission","Kampuni":"Company","Mashirika ya Umma":"Public corporation","Mfuko wa Pensheni":"Pension fund","Mfuko wa Barabara":"Road fund"};
+
+// Institutions: [name, type as listed on portal, website, parent ministry code, 1 = verify]
+const TAASISI=[["Taasisi ya Ustawi wa Jamii","Taasisi","https://www.isw.ac.tz/","JAM",0],["The Tanzania Agricultural Research Institute (TARI)","Taasisi","https://www.tari.go.tz/","KIL",0],["Taasisi ya Chakula na Lishe Tanzania","Taasisi","https://www.tfnc.go.tz/","AFY",0],["Taasisi ya Taifa ya Sukari","Taasisi","https://www.nsi.ac.tz","KIL",0],["Tanzania Fisheries Research Institute (TAFIRI)","Taasisi","https://www.tafiri.go.tz/","MIF",0],["Taasisi ya Utafiti wa Mifugo Tanzania","Taasisi","https://www.taliri.go.tz/","MIF",0],["Taasisi ya Kuthibiti Ubora wa Mbegu","Taasisi","https://www.tosci.go.tz/","KIL",0],["Taasisi ya Utafiti wa Chai Tanzania","Taasisi","https://www.trit.or.tz/","KIL",0],["DIB Development","Taasisi","https://tib.co.tz/","FED",1],["Taasisi ya Utafiti wa Tumbaku Tanzania (TORITA)","Taasisi","https://www.torita.or.tz/","KIL",0],["Taasisi ya Maendeleo ya Jamii Tengeru","Taasisi","https://ticd.ac.tz/","JAM",0],["Shirika la Ukaguzi na Usimamizi wa Vyama vya Ushirika (COASCO)","Taasisi","https://www.coasco.go.tz/","KIL",0],["Taasisi ya Utafiti wa Wanyama Pori Tanzania","Taasisi","http://www.tawiri.or.tz","MAL",0],["Mfuko wa Mawasiliano kwa Wote","Taasisi","https://www.ucsaf.go.tz/","MAW",0],["Taasisi ya Jiolojia na Utafiti wa Madini Tanzania (GST)","Taasisi","https://www.gst.go.tz/","MAD",0],["Taasisi ya Utafiti wa Misitu Tanzania (TAFORI)","Taasisi","https://tafori.or.tz/","MAL",0],["Taasisi ya Uhamasishaji Uwazi na Uwajibikaji katika rasilimali za Madini,Mafuta na Gesi Asilia","Taasisi","https://www.teiti.go.tz/","MAD",0],["Shirika la Elimu Kibaha","Taasisi","https://www.kec.or.tz/","ELI",1],["Shirika la Mawasiliano Tanzania","Taasisi","https://www.ttcl.co.tz/","MAW",0],["Chuo cha Serikali za Mitaa (LGTI)","Taasisi","https://www.lgti.ac.tz/","TAM",0],["Kituo cha Jemolojia Tanzania (TGC)","Taasisi","https://tgc.ac.tz/","MAD",0],["Tume ya Ushindani (FCC)","Taasisi","https://www.fcc.go.tz/","VIB",0],["Tume ya Madini","Taasisi","https://www.tumemadini.go.tz/","MAD",0],["Kituo cha Zana za Kilimo na Teknolojia Vijijini-CAMARTEC","Taasisi","https://www.camartec.go.tz/","VIB",0],["Baraza la Ushauri la Watumiaji wa Huduma za Mawasiliano (TCRA-CCC)","Taasisi","https://www.tcra-ccc.go.tz/","MAW",0],["Chuo cha Uongozi wa Mahakama","Taasisi","https://www.ija.ac.tz/","KAT",0],["Bodi ya Mikopo ya Serikali za Mitaa","Taasisi","http://lglb.go.tz/","TAM",0],["Kampuni ya Magazeti ya Serikali","Taasisi","https://www.tsn.go.tz/","HAB",0],["Bohari Kuu ya Dawa","Taasisi","http://www.msd.or.tz/","AFY",0],["Taasisi ya Uhandisi na Usanifu Mitambo TANZANIA. TEMDO","Taasisi","https://www.temdo.or.tz/","VIB",0],["Mamlaka ya Udhibiti wa Mkondo wa Juu wa Petroli","Taasisi","https://www.pura.go.tz/","NIS",0],["Taasisi ya Mafunzo ya Uanasheria kwa Vitendo","Taasisi","https://www.lst.ac.tz/","KAT",0],["Taasisi ya Taifa ya Utafiti wa Magonjwa ya Binadamu","Taasisi","https://nimr.or.tz","AFY",0],["Mfuko wa Kulinda Wanyamapori Tanzania (TWPF)","Mifuko","https://wildlifetanzania.co.tz/","MAL",0],["Mfuko wa Taifa wa Malikale(NFA)","Mifuko","https://www.maliasili.go.tz/administration/institutions","MAL",0],["Mfuko wa Taifa wa Maji","Mifuko","https://www.maji.go.tz","MAJ",0],["UTT AMIS","Mifuko","https://uttamis.co.tz/","FED",0],["Mfuko wa fidia kwa wafanyakazi","Mifuko","https://www.wcf.go.tz/","OWM",0],["Mfuko wa Misitu Tanzania (TaFF)","Mifuko","https://www.mfukowamisitu.go.tz/","MAL",0],["Mfuko wa Hifadhi ya Jamii kwa Watumishi wa Umma","Mifuko","https://www.psssf.go.tz","OWM",0],["Tozo ya Maendeleo ya Utalii (TDL)","Mifuko","https://www.maliasili.go.tz/administration/institutions","MAL",0],["Mfuko wa Taifa wa Hifadhi ya Jamii","Mifuko","https://www.nssf.go.tz/","OWM",0],["Mfuko wa Taifa wa Bima ya Afya","Mifuko","http://www.nhif.or.tz","AFY",0],["Mfuko wa Pembejeo za Kilimo (AGITF)","Mifuko","https://www.agitf.go.tz/","KIL",0],["Mfuko wa Maendeleo ya Jamii","Mifuko","https://www.tasaf.go.tz/","IKU",0],["Chuo cha Maendeleo ya Jamii rungemba","Idara Zinazojitegemea","https://rungembacdti.ac.tz/","JAM",0],["Chuo cha Maendeleo ya Jamii Monduli","Idara Zinazojitegemea","https://www.cdtimonduli.ac.tz/","JAM",0],["Bodi ya Famasi","Idara Zinazojitegemea","https://www.pc.go.tz/","AFY",0],["Ofisi ya Msajili wa Hazina - OTR","Idara Zinazojitegemea","https://www.tro.go.tz/","FED",1],["Mpango wa Kurasimisha Rasilimali na Biashara za Wanyonge Tanzania","Idara Zinazojitegemea","http://www.mkurabita.go.tz/","IKU",1],["Soko la Hisa Dar es Salaam","Idara Zinazojitegemea","http://www.dse.co.tz","FED",1],["Baraza la Taifa la Hifadhi na Usimamizi wa Mazingira","Idara Zinazojitegemea","https://www.nemc.or.tz/","OMR",0],["Halmashauri ya Wilaya ya Nanyumbu","Idara Zinazojitegemea","https://nanyumbudc.go.tz/","TAM",0],["Halmashauri ya Manispaa Mtwara Mikindani","Idara Zinazojitegemea","https://mtwaramikindanimc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Mtwara","Idara Zinazojitegemea","https://mtwaradc.go.tz/","TAM",0],["Halmashauri ya Mji Masasi","Idara Zinazojitegemea","https://masasitc.go.tz/","TAM",0],["Halmashauri ya Wilaya Tandahimba","Idara Zinazojitegemea","https://tandahimbadc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Masasi","Idara Zinazojitegemea","https://masasidc.go.tz/","TAM",0],["Halmashauri ya Manispaa Ilemela","Idara Zinazojitegemea","https://ilemelamc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Kwimba","Idara Zinazojitegemea","https://kwimbadc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Sengerema","Idara Zinazojitegemea","https://sengeremadc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Buchosa","Idara Zinazojitegemea","https://buchosadc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Magu","Idara Zinazojitegemea","https://magudc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Ukerewe","Idara Zinazojitegemea","https://ukerewedc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Misungwi","Idara Zinazojitegemea","https://misungwidc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Nanyamba","Idara Zinazojitegemea","https://nanyambatc.go.tz/","TAM",0],["Halmashauri ya Jiji la Dar es Salaam","Idara Zinazojitegemea","http://www.dcc.go.tz/","TAM",0],["Halmashauri ya Wilaya ya Nyang'hwale","Idara Zinazojitegemea","https://nyanghwaledc.go.tz/","TAM",0],["Ofisi ya Waziri Mkuu - Sera, Bunge, Uratibu na Wenye Ulemavu","Idara Zinazojitegemea","https://www.pmo.go.tz/","OWM",0],["Prime Ministers Office Work, Jobs and Relationship","Idara Zinazojitegemea","https://www.kazi.go.tz/","OWM",0],["Ofisi ya Taifa ya Ukaguzi","Idara Zinazojitegemea","https://www.nao.go.tz/","HURU",0],["Hospitali ya Agha Khan Tanzania","Idara Zinazojitegemea","https://agakhanhospitals.org/","NYI",0],["Mahakama ya Rufaa","Idara Zinazojitegemea","http://www.judiciary.go.tz/","HURU",0],["Tume ya Utumishi wa Walimu (TSC)","Idara Zinazojitegemea","https://www.tsc.go.tz/","TAM",0],["Idara ya Uhamiaji Tanzania","Idara Zinazojitegemea","https://www.immigration.go.tz/","NDA",0],["Jeshi la Ulinzi la Wananchi wa Tanzania- JWTZ","Idara Zinazojitegemea","https://www.tpdf.mil.tz/","ULI",0],["Bunge la Tanzania","Idara Zinazojitegemea","https://www.parliament.go.tz","HURU",0],["Ofisi ya Mwanasheria Mkuu wa Serikali","Idara Zinazojitegemea","http://www.agctz.go.tz","KAT",1],["Sekretarieti ya Maadili","Idara Zinazojitegemea","http://www.ethicssecretariat.go.tz/","IKU",0],["Jeshi la Magereza","Idara Zinazojitegemea","http://www.magereza.go.tz/","NDA",0],["Jeshi la Polisi Tanzania","Idara Zinazojitegemea","https://polisi.go.tz","NDA",0],["Tume ya Maendeleo ya Ushirika Tanzania (TCDC)","Idara Zinazojitegemea","https://www.ushirika.go.tz/","KIL",0],["Jeshi la Zimamoto na Uokoaji","Idara Zinazojitegemea","https://www.zimamoto.go.tz/en","NDA",0],["Kituo cha Uwekezaji Tanzania","Idara Zinazojitegemea","http://www.tic.co.tz/","MIP",0],["Ofisi ya Taifa ya Mashtaka","Idara Zinazojitegemea","https://www.nps.go.tz/","KAT",0],["Jeshi la Kujenga Taifa","Idara Zinazojitegemea","http://jkt.go.tz/","ULI",0],["Sekretarieti ya Ajira","Idara Zinazojitegemea","http://www.ajira.go.tz/","UTU",0],["Ofisi ya Wakili Mkuu wa Serikali","Idara Zinazojitegemea","https://www.osg.go.tz/","KAT",0],["Benki Kuu ya Tanzania","Idara Zinazojitegemea","http://www.bot.go.tz","HURU",0],["Taasisi ya Kuzuia na Kupambana na Rushwa","Idara Zinazojitegemea","http://www.pccb.go.tz","IKU",0],["Ofisi ya Takwimu ya Taifa","Idara Zinazojitegemea","http://www.nbs.go.tz","FED",1],["Mamlaka ya Udhibiti wa Huduma za Nishati na Maji (EWURA)","Mamlaka","https://www.ewura.go.tz","NIS",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Iringa (IRUWASA)","Mamlaka","https://www.ruwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Singida (SUWASA)","Mamlaka","https://www.suwasa.go.tz/","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Njombe (NJUWASA)","Mamlaka","https://njombedc.go.tz","MAJ",0],["Mamlaka ya Maji Safi na Usafi wa Mazingira Mjini Geita (GEUWASA)","Mamlaka","https://www.geuwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Kahama (KUWASA)","Mamlaka","https://www.kuwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Masasi - Nachingwea (MANAWASA)","Mamlaka","https://www.manawasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Dodoma","Mamlaka","https://www.duwasa.go.tz/","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Tabora","Mamlaka","https://www.tuwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Shinyanga (SHUWASA)","Mamlaka","https://www.shuwasa.or.tz","MAJ",0],["Mamlaka ya Usambazaji Maji na Usafi wa Mazingira Mjini Moshi","Mamlaka","https://www.muwsa.go.tz","MAJ",0],["Maji ya Mpanda Mjini Mamlaka ya Ugavi na Usafi wa Mazingira","Mamlaka","https://mpandamc.go.tz/","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Bunda","Mamlaka","https://www.maji.go.tz","MAJ",0],["Maji ya Mtwara Mjini na Usafi wa Mazingira","Mamlaka","https://mtuwasa.go.tz/","MAJ",0],["MAMLAKA YA AFYA YA MIMEA NA VIUATILIFU TANZANIA","Mamlaka","https://www.tphpa.go.tz/","KIL",0],["Wanging'ombe Water Supply and Sanitation Authority","Mamlaka","https://www.maji.go.tz/","MAJ",0],["Vwawa-Mlowo Water Supply and Sanitation Authority","Mamlaka","https://maji.go.tz/","MAJ",0],["Mamlaka ya Mapato Tanzania","Mamlaka","https://www.tra.go.tz/","FED",0],["Mamlaka ya Hifadhi ya Eneo la Ngorongoro (NCCA)","Mamlaka","https://www.ncaa.go.tz/","MAL",0],["Mamlaka ya Usimamizi wa Wanyamapori Tanzania (TAWA)","Mamlaka","https://www.tawa.go.tz/","MAL",0],["Mamlaka ya Mawasiliano Tanzania","Mamlaka","https://www.tcra.go.tz","MAW",0],["Mamlaka ya Usimamizi wa Bima Tanzania","Mamlaka","http://www.tira.go.tz","FED",0],["Mamlaka ya Viwanja vya Ndege Tanzania","Mamlaka","https://www.taa.go.tz","UCH",0],["Mamlaka ya Serikali Mtandao","Mamlaka","https://www.ega.go.tz","UTU",0],["Mamlaka ya Usafiri wa Anga","Mamlaka","http://www.tcaa.go.tz","UCH",0],["Mamlaka ya Udhibiti wa Mbolea Tanzania (TFRA)","Mamlaka","https://www.tfra.go.tz/","KIL",0],["Mamlaka ya Uzalishaji na Usafirishaji Nchi za Nje","Mamlaka","http://www.epza.go.tz","MIP",0],["Mamlaka ya Soko la Mitaji na Dhamana","Mamlaka","https://www.cmsa.go.tz/","FED",0],["Mamlaka ya Dawa na Vifaa Tiba","Mamlaka","https://www.tmda.go.tz","AFY",0],["Mamlaka ya Vitambulisho vya Taifa","Mamlaka","http://www.nida.go.tz","NDA",0],["Mamlaka ya Mafunzo na Elimu ya Ufundi Stadi","Mamlaka","http://www.veta.go.tz","ELI",0],["Mamlaka ya Elimu Tanzania","Mamlaka","http://www.tea.or.tz","ELI",0],["Mamlaka ya Maendeleo ya Biashara Tanzania","Mamlaka","https://www.tantrade.go.tz/","VIB",0],["Mamlaka ya Usimamizi wa Ununuzi wa Umma","Mamlaka","http://www.ppra.go.tz","FED",0],["Mamlaka ya Bandari Tanzania","Mamlaka","https://www.ports.go.tz","UCH",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Arusha","Mamlaka","https://www.auwsa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Bukoba","Mamlaka","https://www.buwasa.go.tz/","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Babati","Mamlaka","https://www.bawasa.go.tz/","MAJ",0],["Mamlaka ya Maji Safi na Usafi wa Mazingira Dar es Salaam","Mamlaka","https://www.dawasa.go.tz/","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Lindi","Mamlaka","https://lindi.go.tz","MAJ",0],["Mamlaka ya Afya na Usalama Mahali pa Kazi","Mamlaka","https://www.osha.go.tz","OWM",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Mbeya","Mamlaka","https://www.mbeyauwsa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Morogoro","Mamlaka","http://moruwasa.co.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Moshi","Mamlaka","http://www.muwsa.or.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Mtwara","Mamlaka","https://mtwara.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Musoma","Mamlaka","https://www.muwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa mazingira Mwanza","Mamlaka","http://www.mwauwasa.or.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Kahama Shinyanga (KASHWASA)","Mamlaka","https://www.kashwasa.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Songea","Mamlaka","https://ruvuma.go.tz","MAJ",0],["Mamlaka ya Majisafi na Usafi wa Mazingira Tanga","Mamlaka","https://www.tangauwasa.go.tz/","MAJ",0],["Wakala ya Maabara ya Veterinari Tanzania","Wakala","https://www.tvla.go.tz","MIF",0],["Wakala wa Maji na Usafi wa Mazingira Vijijini (RUWASA)","Wakala","https://www.ruwasa.go.tz","MAJ",0],["Wakala wa Taifa wa Hifadhi ya Chakula","Wakala","https://www.nfra.go.tz","KIL",0],["Wakala wa Mbegu za Kilimo","Wakala","http://www.asa.go.tz","KIL",0],["Wakala wa Ndege za Serikali Tanzania (TGFA)","Wakala","https://www.tgfa.go.tz","UCH",1],["Wakala wa Elimu na Mafunzo ya Uvuvi","Wakala","https://www.feta.ac.tz","MIF",0],["Wakala wa Vyuo vya Mafunzo ya Mifugo","Wakala","https://www.lita.go.tz","MIF",0],["Wakala wa Usajili wa Biashara na Leseni","Wakala","https://www.brela.go.tz","VIB",0],["Wakala wa Barabara Tanzania","Wakala","https://www.tanroads.go.tz","UJE",0],["Wakala wa Ununuzi wa Mafuta ya Petroli","Wakala","https://www.pbpa.go.tz","NIS",0],["wakala wa wakulima wadogo wa hai","Wakala","https://www.kilimo.go.tz/","KIL",0],["Wakala wa Huduma za Misitu Tanzania","Wakala","https://www.tfs.go.tz","MAL",0],["Wakala wa Barabara za Vijijini na Mijini (TARURA)","Wakala","https://tarura.go.tz","TAM",0],["Wakala wa Ukaguzi wa Madini Tanzania","Wakala","http://www.tmaa.go.tz","MAD",0],["Wakala wa Mkemia Mkuu wa Serikali","Wakala","http://www.gcla.go.tz","AFY",0],["Wakala wa Mabasi Yaendayo Haraka (DART)","Wakala","https://www.dart.go.tz/","TAM",0],["Wakala wa Nishati Vijijini","Wakala","http://www.rea.go.tz/","NIS",0],["Mamlaka ya Hali ya Hewa Tanzania","Wakala","https://www.meteo.go.tz","UCH",0],["Wakala wa Majengo Tanzania","Wakala","http://www.tba.go.tz","UJE",0],["Wakala wa Mbegu za Miti Tanzania","Wakala","http://www.ttsa.co.tz","MAL",0],["Wakala wa Ufundi na Umeme","Wakala","http://temesa.go.tz","UJE",0],["Wakala wa Elimu kwa njia ya Mtandao","Wakala","http://www.tgdlc.go.tz","UTU",1],["Wakala wa Huduma za Ajira Tanzania","Wakala","http://www.taesa.go.tz","OWM",0],["Wakala wa Uchimbaji visima na ujenzi wa Mabwawa","Wakala","http://www.ddca.go.tz/","MAJ",0],["Wakala wa Maendeleo ya Uongozi wa Elimu","Wakala","https://www.adem.ac.tz","ELI",0],["Wakala wa Usajili, Ufilisi na Udhamini","Wakala","http://www.rita.go.tz/","KAT",0],["Wakala wa Vipimo","Wakala","http://www.wma.go.tz","VIB",0],["Wakala ya Huduma ya Ununuzi Serikalini","Wakala","https://www.gpsa.go.tz","FED",0],["Bodi ya Ushauri wa Hospitali za Watu Binafsi","Bodi","https://www.moh.go.tz/","AFY",0],["Bodi ya Tumbaku Tanzania","Bodi","https://www.tobaccoboard.go.tz/","KIL",0],["Bodi ya Pamba Tanzania (TCB)","Bodi","https://www.tcb.go.tz/","KIL",0],["Bodi ya Nafaka na Mazao Mchanganyiko Tanzania (CPB)","Bodi","https://www.cpb.go.tz/","KIL",0],["Bodi ya Maji Bonde la Ziwa Victoria","Bodi","http://www.lvbwb.go.tz","MAJ",0],["Bodi ya Maji Bonde la Wami/Ruvu","Bodi","https://www.wamiruvubasin.go.tz","MAJ",0],["Bodi ya Maji Bonde la Kati","Bodi","https://www.idbwb.go.tz/","MAJ",0],["Bodi ya Maziwa Tanzania","Bodi","https://www.tdb.go.tz/","MIF",0],["Bodi ya Mkonge Tanzania","Bodi","https://www.sisalboard.go.tz/","KIL",0],["Bodi ya Chai Tanzania","Bodi","https://www.teaboard.go.tz/","KIL",0],["Bodi ya Kahawa Tanzania","Bodi","https://www.coffee.go.tz/","KIL",0],["Bodi ya Sukari Tanzaia","Bodi","http://www.sbt.go.tz","KIL",0],["BODI YA BONDE LA MTO NYASA","Bodi","http://lakenyasabasin.blogspot.com/","MAJ",0],["Bodi ya Michezo ya Kubahatisha Tanzania","Bodi","https://www.gamingboard.go.tz/","FED",0],["Bodi ya Taifa ya Wahasibu ya Wakaguzi","Bodi","https://www.nbaa.go.tz","FED",0],["Bodi ya Filamu Tanzania","Bodi","https://www.filmboard.go.tz/","HAB",0],["Bodi ya Nyama Tanzania","Bodi","https://www.tmb.go.tz/","MIF",0],["Tax Revenue Appeals Board (TRAB)","Bodi","https://www.trab.go.tz/","FED",0],["Baraza la Rufani za Kodi (TRAT)","Bodi","https://www.trat.go.tz/","FED",0],["Bodi ya Usajili wa Wataalam wa Mipangomiji","Bodi","https://www.tprb.go.tz/","ARD",0],["BODI YA USAJILI WA WATHAMINI","Bodi","https://www.vrb.go.tz/","ARD",0],["Bodi ya Utalii Tanzania","Bodi","https://www.tanzaniatourism.go.tz/","MAL",0],["Bodi ya Usajili wa Wahandisi","Bodi","http://www.erb.go.tz","UJE",0],["Bodi ya Usimamizi wa Stakabadhi za Ghala","Bodi","https://www.wrrb.go.tz/","VIB",0],["Bodi ya Usajili ya Wasanifu na Wakadiriaji Majengo","Bodi","http://www.aqrb.go.tz","UJE",0],["Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu","Bodi","http://www.heslb.go.tz","ELI",0],["Bodi ya Huduma za Maktaba Tanzania","Bodi","https://www.tlsb.go.tz/","ELI",0],["Bodi ya Utoaji Leseni za Utalii","Bodi","https://miamia.co.tz/","MAL",0],["Bodi ya Korosho Tanzania (CBT)","Bodi","https://www.cashew.go.tz/","KIL",0],["Bodi ya Pareto Tanzania","Bodi","https://www.pareto.go.tz/","KIL",0],["Optometry Council","Mabaraza","https://tanzaniaoptometric.com/","AFY",0],["Environmental Health Practitioners Registration Council (EHRPC)","Mabaraza","https://www.ehpcz.co.zw/","AFY",0],["Health Laboratory Practitioners Council","Mabaraza","https://www.hlpc.go.tz/","AFY",0],["Baraza la Taifa la Uwezeshaji Kiuchumi","Mabaraza","http://www.uwezeshaji.go.tz","OWM",0],["Baraza la Kilimo Tanzania","Mabaraza","http://www.act.or.tz","NYI",0],["Baraza la Taifa la Elimu ya Ufundi","Mabaraza","http://www.nacte.go.tz","ELI",0],["Baraza la Kiswahili la Taifa - BAKITA","Mabaraza","http://www.bakita.go.tz/","HAB",0],["Baraza la Sanaa la Taifa","Mabaraza","https://www.basata.go.tz","HAB",0],["Baraza la Michezo la Taifa Tanzania","Mabaraza","https://bmt.go.tz/","HAB",0],["Baraza la Taifa la Biashara","Mabaraza","https://www.tnbc.go.tz/","MIP",1],["Baraza la Taifa la Ujenzi","Mabaraza","https://www.ncc.go.tz/","UJE",0],["Baraza la Mitihani la Taifa Tanzania","Mabaraza","http://www.necta.go.tz","ELI",0],["Baraza la Taifa la AZISE","Mabaraza","http://www.nacongo.or.tz","JAM",0],["Baraza la Uuguzi na Ukunga Tanzania (TNMC)","Mabaraza","http://www.tnmc.go.tz","AFY",0],["Baraza la Madaktari Tanganyika (MCT)","Mabaraza","https://www.mct.go.tz","AFY",0],["BARAZA LA USHINDANI","Mabaraza","https://www.fct.or.tz/","VIB",0],["Tume ya Mabadiliko ya Katiba","Tume","http://www.katiba.go.tz/","KAT",1],["Tume ya Taifa ya UNESCO","Tume","http://www.natcom.go.tz/","ELI",0],["Tume ya Taifa ya Mipango ya Matumizi ya Ardhi","Tume","https://www.nlupc.go.tz","ARD",0],["Tume ya Vyuo Vikuu Tanzania","Tume","http://www.tcu.go.tz","ELI",0],["Tume ya Sayansi na Teknolojia","Tume","http://www.costech.or.tz","ELI",0],["Tume ya Utumishi wa Mahakama","Tume","https://www.jsc.go.tz/","HURU",0],["Tume ya Nishati ya Atomiki Tanzania","Tume","http://www.taec.or.tz","ELI",0],["Tume ya Taifa ya Umwagiliaji (NiRC)","Tume","https://www.nirc.go.tz/","KIL",0],["Tume Huru ya Taifa ya Uchaguzi","Tume","https://www.inec.go.tz","HURU",0],["Tume ya Kudhibiti UKIMWI Tanzania","Tume","http://www.tacaids.go.tz","OWM",0],["Mamlaka ya Kudhibiti na Kupambana na Dawa za Kulevya","Tume","https://www.dcea.go.tz","OWM",0],["Tume ya Usuluhishi na Uamuzi","Tume","https://www.cma.go.tz","OWM",0],["Tume ya Utumishi wa Umma","Tume","https://www.psc.go.tz","UTU",0],["Tume ya Taifa ya Mipango","Tume","https://www.planning.go.tz/","MIP",0],["Tume ya Kurekebisha Sheria Tanzania","Tume","https://www.lrct.go.tz/","KAT",0],["Tume ya Huduma za Mahakama","Tume","http://www.judiciary.go.tz","HURU",0],["Tume ya Haki za Binadamu na Utawala Bora","Tume","http://www.chragg.go.tz","HURU",0],["Tume ya Kudumu ya Uchunguzi","Tume","https://lib.udsm.ac.tz/","NYI",0],["Tanzania Commercial Bank","Kampuni","https://www.tcbbank.co.tz/","FED",0],["Kampuni ya Mbolea Tanzania","Kampuni","https://www.fertilizer.co.tz/","KIL",0],["Shirika la Uvuvi Tanzania","Kampuni","https://www.tafico.co.tz/","MIF",0],["Tanzania Mercantile Exchange","Kampuni","https://www.tmx.co.tz/","VIB",0],["Shirika la Reli Tanzania","Kampuni","https://www.trc.co.tz","UCH",0],["Shirika la Umeme Tanzania","Kampuni","http://www.tanesco.co.tz","NIS",0],["Shirika Hodhi la Raslimali za Reli","Kampuni","http://www.rahco.go.tz","UCH",0],["Shirika la Ndege Tanzania","Kampuni","https://www.airtanzania.co.tz/","UCH",0],["Shirika la Ubaharia","Kampuni","https://www.mscl.co.tz/","UCH",0],["Shirika Hodhi la Yaliyokuwa Mashirika ya Umma","Mashirika ya Umma","http://www.chc.co.tz/","FED",0],["Shirika la Posta Tanzania","Mashirika ya Umma","http://www.posta.co.tz","MAW",0],["Shirika la Bima la Taifa","Mashirika ya Umma","http://www.nictanzania.co.tz/","FED",0],["Shirika la Mzinga","Mashirika ya Umma","https://www.modans.go.tz","ULI",0],["Tanzania Police Force Corporation Sole","Mashirika ya Umma","https://cs.tpf.go.tz/","NDA",0],["Shirika la Uwakala wa Meli Tanzania","Mashirika ya Umma","https://www.tasac.go.tz/","UCH",0],["SHIRIKA LA UTAFITI NA MAENDELEO YA VIWANDA TANZANIA","Mashirika ya Umma","https://www.tirdo.or.tz/","VIB",0],["Makumbusho ya Taifa","Mashirika ya Umma","https://www.nmt.go.tz","MAL",0],["Hifadhi za Taifa Tanzania","Mashirika ya Umma","https://www.tanzaniaparks.go.tz/","MAL",0],["Shirika la Maendeleo la Taifa","Mashirika ya Umma","http://www.ndc.go.tz","VIB",0],["Shirika la Maendeleo ya Petroli Tanzania","Mashirika ya Umma","https://www.tpdc.co.tz","NIS",0],["Shirika la Kuhudumia Viwanda Vidogo (SIDO)","Mashirika ya Umma","https://www.sido.go.tz/","VIB",0],["Shirika la Madini la Taifa (STAMICO)","Mashirika ya Umma","http://www.stamico.co.tz","MAD",0],["Shirika la Uzalishaji Mali la Jeshi la Kujenga Taifa- SUMAJKT","Mashirika ya Umma","https://sumajkt.go.tz/","ULI",0],["Shirika la Nyumba la Taifa","Mashirika ya Umma","https://www.nhc.co.tz/","ARD",0],["Shirika la Masoko Kariakoo","Mashirika ya Umma","https://www.kariakoomarket.co.tz/","TAM",0],["Shirika la Nyumbu Tanzania","Mashirika ya Umma","https://www.tatcnyumbu.or.tz/","ULI",0],["Shirika la Viwango Tanzania","Mashirika ya Umma","http://www.tbs.go.tz","VIB",0],["Shirika la Utangazaji la Taifa","Mashirika ya Umma","http://www.tbc.go.tz","HAB",0]];
+const ROLES=["Dira 2050 work","Consultant / MEL","Manager","Admin / Ops","Sales / BD","Finance","Everyone"];
+const PROMPTS=[
+ {skill:"brief",roles:["Everyone"],dira:true,title:"Dira 2050 context pack (save once, paste first)",use:"Start of every Dira-related chat, or as the instructions of a Claude Project / custom GPT.",mins:"saves 10 min per chat",text:`Context for this conversation. Treat these as confirmed facts and do not add other Dira 2050 statistics unless I give you a source.
+- Tanzania Development Vision 2050 (Dira 2050), National Planning Commission, 2025.
+- 3 pillars: (1) Strong, inclusive and competitive economy; (2) Human capabilities and social development; (3) Environmental integrity and climate change resilience.
+- 5 drivers: integrated logistics; science and technology; research and development; digital transformation; energy. Foundation: governance, peace, security and stability.
+- 2050 targets: USD 1 trillion economy, GDP per capita USD 7,000, population over 118 million, upper-middle-income status, extreme poverty eradicated.
+- The Vision sets no sector-level numeric targets. Those come from the Five-Year Development Plans and sector strategies.
+About me: [role] at [organisation], working with [clients] on [sectors].
+Rules: British spelling. Tag every claim as [Source: …] or [My inference]. If you do not know, say so.`,check:"Re-check the targets against the official Dira 2050 text before quoting them in a deliverable."},
+ {skill:"brief",roles:["Everyone"],title:"Brief Builder",use:"Any task where the first answer usually disappoints.",mins:"saves 10–20 min per task",text:`Act as an experienced [role, e.g. senior M&E consultant].
+Reader: [who] who needs to [decide / approve / act on] [what].
+Task: [exact deliverable].
+Inputs: [paste or attach]. Use only these inputs for facts and figures.
+Format: [length, headings, table or bullets, tone, language].
+Quality bar: [paste an example, or describe "good"].
+Before drafting, list what is missing and ask me up to 3 questions. After drafting, list any assumptions you made.`,check:"Answer its questions; don't let it guess."},
+ {skill:"write",roles:["Consultant / MEL","Sales / BD"],dira:true,title:"Proposal section aligned to Dira 2050",use:"Technical approach, methodology or relevance sections for MDA, donor or private-sector bids.",mins:"saves 1–2 hrs per proposal",text:`Draft the [Relevance / Technical Approach / Methodology] section of our proposal.
+Terms of reference (key requirements): """[paste]"""
+Our evidence of capability: [3–5 past assignments with results].
+Do this in order:
+1. Table: each ToR requirement → how we meet it → evidence.
+2. Map the assignment to the Dira 2050 pillar(s) and driver(s) it serves, in one paragraph. Explain the causal link (how this work changes an outcome), not just the label.
+3. The section itself, [X] words, mirroring the client's wording.
+Do not claim results we did not give you.`,check:"Every claim of past results must match your project records."},
+ {skill:"write",roles:["Consultant / MEL","Manager"],dira:true,title:"Policy or decision brief",use:"Turning a report or analysis into 2 pages a Permanent Secretary or DG will read.",mins:"saves 2–3 hrs",text:`Write a 2-page brief for [decision-maker] at [institution].
+Source material: """[paste report / findings]"""
+Structure: The issue (3 lines) · Why it matters for Dira 2050 [pillar/driver] · What the evidence shows (4 bullets, each with a figure and its page or source) · Options (2–3, with cost, risk and who acts) · Recommendation · Next step with date.
+Plain English, no jargon, no figure that is not in the source.
+Then give me the same brief in formal Kiswahili.`,check:"Have a fluent reader check the Kiswahili version before it goes out."},
+ {skill:"write",roles:["Consultant / MEL","Manager"],title:"Report to executive summary",use:"Long evaluations, baseline or annual reports.",mins:"saves 45–90 min",text:`Write a one-page executive summary of the attached report for [reader].
+Purpose (2 lines) · Key findings (5 bullets, each with a number and page reference) · What it means · 3 recommendations with owner and timeline.
+Use only figures from the report. If findings conflict, say so.`,check:"Spot-check every number against its page reference."},
+ {skill:"write",roles:["Everyone","Manager"],title:"Meeting notes to minutes and actions",use:"After any meeting with a transcript or rough notes.",mins:"saves 30–45 min per meeting",text:`Turn these notes into:
+1. Decisions (max 5 lines).
+2. Action table: Action | Owner | Due date.
+3. Open questions.
+Use only what is in the notes. Unclear owner or date → "TBC".
+"""[paste notes or transcript]"""`,check:"Send to one attendee to confirm before circulating."},
+ {skill:"write",roles:["Everyone"],title:"Email in 60 seconds",use:"Replies, chasers, polite refusals.",mins:"saves 10 min per email",text:`Reply to the email below. Goal: [agree / decline / request X / chase].
+Tone: [warm but firm]. Under [120] words. One clear ask with a date.
+"""[paste email]"""`,check:"Read it as the recipient before sending."},
+ {skill:"research",roles:["Consultant / MEL","Sales / BD"],dira:true,title:"Cited desk review (Tanzania)",use:"Background, situation analysis or literature sections. Best in Perplexity, Gemini Deep Research or Claude with web search.",mins:"saves 2–3 hrs",text:`Research question: [question].
+Scope: Tanzania [region/sector], [years].
+Priority sources: NBS, Bank of Tanzania, National Planning Commission, sector ministries, peer-reviewed studies, World Bank / UN / reputable NGOs.
+For 8–10 sources give: title, publisher, year, link, the finding that answers my question.
+Then: a 150-word synthesis, where sources disagree, and where calendar and fiscal years are mixed.
+Say clearly where you found no evidence. Do not fill gaps with estimates.`,check:"Open every link. Drop any source you cannot open."},
+ {skill:"research",roles:["Everyone","Consultant / MEL"],dira:true,title:"Fact and arithmetic check",use:"Before any report, brief or slide with numbers leaves your desk.",mins:"saves an embarrassing correction",text:`Check this text for factual and arithmetic errors.
+"""[paste text]"""
+For each number: is it sourced? Does the arithmetic hold (show the calculation)? Are units, years and currencies consistent?
+Example of what I mean: 118 million people × USD 7,000 per head = about USD 826 billion, not USD 1 trillion, so a text quoting both targets needs to explain the gap.
+Output a table: Claim | Issue | Suggested fix.`,check:"You decide every fix. The model only flags."},
+ {skill:"research",roles:["Sales / BD","Manager"],title:"Client or funder briefing",use:"Before a first meeting or a bid decision.",mins:"saves 1 hr per meeting",text:`One-page briefing on [organisation] before my meeting on [date]:
+mandate and what they fund or buy, news from the last 12 months (with links), leadership, current priorities, how our work fits, 5 sharp questions to ask.
+Separate sourced facts from your inferences.`,check:"Confirm names and titles on the organisation's own website."},
+ {skill:"data",roles:["Consultant / MEL","Finance","Manager"],title:"Spreadsheet to insight",use:"Survey exports, Kobo data, budgets, monitoring sheets.",mins:"saves 1–2 hrs",text:`Attached: [file]. Rows are [unit]; key columns are [list].
+1. Data quality: missing values, duplicates, outliers. List them; do not fix silently.
+2. Table of [indicator] by [region / quarter / sex / group].
+3. One clear chart.
+4. The 3 things a manager must know, each with its number.
+Show the calculation steps so I can reproduce them.`,check:"Recompute one figure yourself in Excel."},
+ {skill:"data",roles:["Consultant / MEL"],dira:true,title:"Indicator performance narrative",use:"Quarterly and annual MEL reports.",mins:"saves 1 hr per quarter",text:`Indicator results: Indicator | Baseline | Target | Actual | Last period | Dira 2050 pillar
+"""[paste table]"""
+For each indicator, 2 sentences: % of target achieved (show the sum) and the likely reason.
+List indicators below 75% of target under "Needs attention".
+Never invent reasons. Unknown → "Reason to confirm with [team]".
+End with one paragraph on how the results contribute to the named Dira 2050 pillar, separating contribution from attribution.`,check:"Confirm the reasons with the programme team."},
+ {skill:"data",roles:["Consultant / MEL","Manager"],dira:true,title:"Results framework linked to Dira 2050",use:"Designing a new programme, strategic plan or MEL system.",mins:"saves a day of drafting",text:`Programme: [name, objective, target group, regions, budget, duration].
+Build a results framework:
+Impact → Outcomes → Outputs → Activities, each with 1–2 SMART indicators, baseline source, data source, frequency and responsible person.
+Link each outcome to a Dira 2050 pillar and driver, and to the relevant Five-Year Development Plan or sector-strategy target [paste if known].
+List the key assumptions at each level and how we would test them.
+Flag indicators that would be costly or unreliable to collect.`,check:"Validate indicators with the people who will collect the data."},
+ {skill:"workflow",roles:["Everyone","Manager"],title:"Turn a task into a reusable assistant",use:"Any task you do more than twice a month.",mins:"saves hours across the team",text:`Help me build a reusable AI assistant for: [task].
+Interview me one question at a time about: inputs, output, quality standard, common mistakes, our template.
+Then write: (1) instructions for a Claude Project / custom GPT / Gemini Gem, (2) a checklist it runs before answering, (3) a 3-step guide for colleagues.`,check:"Test it on one old task where you know the right answer."},
+ {skill:"automate",roles:["Admin / Ops","Consultant / MEL","Manager"],title:"Automation designer",use:"Repeated hand-offs: form → summary → email, data → dashboard.",mins:"saves 2–5 hrs/week once live",text:`Automate this: [e.g. each new KoboToolbox submission is checked, summarised and sent to the field lead].
+Tools I have: [Kobo, Google Sheets / Excel, Gmail / Outlook, Zapier / Make / Power Automate].
+Design it as Trigger → Steps → AI step (with the exact prompt) → Output.
+Add a human check before anything is sent outside the team, and list what could go wrong.`,check:"Run it on test data for a week before switching it on."},
+ {skill:"agent",roles:["Manager","Consultant / MEL","Everyone"],title:"Brief an agent like a new hire",use:"Multi-step research or drafting you would give a junior analyst.",mins:"turns a day of work into a review",text:`Goal: [outcome].
+Done means: [deliverable, format, length].
+You may: [search the web, read these files, draft documents].
+You may not: [send emails, spend money, contact anyone, change files outside this folder].
+Stop and ask me when: [scope is unclear, or before anything irreversible].
+At the end, list your sources and what you could not verify.`,check:"Review it like a junior's work: sources first, then conclusions."},
+ {skill:"agent",roles:["Everyone"],title:"Promotion evidence pack",use:"Before an appraisal or salary conversation.",mins:"saves an evening",text:`My impact log, before/after samples and job description: """[paste]"""
+Write: (1) a one-page achievements summary, (2) 3 bullets linking my results to my organisation's goals [and Dira 2050 where relevant], (3) a short, factual script for asking for a [promotion / salary review].`,check:"Every number must come from your own log."}
+];
+const EXAMPLES=[
+ {task:"Monthly progress report (example)",before:240,after:90,freq:1},
+ {task:"Meeting minutes and actions (example)",before:45,after:10,freq:8},
+ {task:"Client emails and follow-ups (example)",before:12,after:4,freq:60},
+ {task:"Desk review before proposals (example)",before:180,after:70,freq:2}
+];
+
+// Kiswahili text for the page's fixed text (keys match data-i18n)
+const SW_STATIC={
+k1:"CLM Consultants Limited · Zana ya ujuzi wa AI",
+k2:"Kutoka Dira hadi ushahidi, kwa haraka zaidi.",
+k3:"Ujuzi saba wa vitendo wa AI kwa kazi za Dira 2050 na Agenda 2063: maktaba ya prompt unazoweza kunakili leo, mpango wa siku 30, na daftari la matokeo linalogeuza saa zilizookolewa kuwa ushahidi kwa wateja na kwa kupandishwa cheo kwako.",
+k4:"Imeandaliwa na <a href=\"/\" style=\"color:inherit\"><b>CLM Consultants Limited</b></a>, Dar es Salaam · Kuunda maamuzi bora kwa mustakabali endelevu",
+k5:"Ngazi za ujuzi",k6:"Dira 2050",k7:"Wizara na Taasisi",k8:"Maktaba ya prompt",k9:"Mpango wa siku 30",k10:"Daftari la matokeo",k11:"Warsha ya wateja",k12:"Kanuni za usalama",
+k13:"Ngazi za ujuzi",k14:"Ujuzi saba, hatua kwa hatua",
+k15:"Kila ngazi inajengwa juu ya iliyotangulia. Muda unaookolewa ni makadirio ya kawaida kwa wafanyakazi wa ofisini; daftari lako la matokeo litakupa takwimu halisi.",
+k16:"Dira 2050 · fikra za msingi + kanuni ya Pareto",
+k17:"Ujuzi wanne unaobeba asilimia 80 ya thamani",
+k18:"Anza na kile mteja anacholipia hasa katika kazi za Dira 2050, si orodha ya zana za AI.",
+k19:"1. Vunja tatizo hadi misingi yake",
+k20:"Wakala wa Serikali, mshirika wa maendeleo au kampuni humlipa mshauri kwa jambo moja: <strong>hati ya maamuzi inayoaminika, inayowasilishwa kwa wakati</strong>. Dira 2050 haibadilishi hilo. Inabadilisha mfumo ambao kila hati lazima iunganishwe nao: nguzo 3, vichocheo 5, na malengo ya Mipango ya Maendeleo ya Miaka Mitano. Kusema mradi \"unaendana na Dira\" hakuzalishi mahitaji. Kuonyesha ushahidi wa jinsi unavyobadilisha matokeo ndiko kunakozalisha.",
+k21:"Kila kazi imeundwa na kazi hizi tano za msingi. Ujuzi wa AI una maana tu ukiharakisha mojawapo <em>bila</em> kupunguza uaminifu wake.",
+k22:"2. Tafuta asilimia 20: saa zinakwenda wapi, na AI inazipunguza wapi",
+k23:"Mgawanyo wa mfano kwa kazi ya kawaida ya MEL au ushauri. Upunguzaji wa AI = sehemu ya muda huo ambayo mtumiaji aliyefunzwa anaweza kuokoa. Weka takwimu za daftari lako la matokeo badala yake.",
+k24:"Saa zinazookolewa kwa kila saa 100 za kazi: 17.5 + 10 + 8 + 6 + 3 = <strong>saa 44.5</strong>. Kazi tatu za juu zinatoa saa 35.5, yaani <strong>asilimia 80 ya akiba yote</strong>. Kumpa AI maelekezo kamili ndio ujuzi unaofanya zote tatu zifanye kazi, kwa hiyo unatangulia.",
+k25:"Asilimia 20 ya msingi · jifunze sasa",k26:"Inakupa takriban asilimia 80 ya thamani",
+k27:"<b>Maelekezo yenye kifurushi cha muktadha wa Dira</b>: nguzo, vichocheo na malengo yaliyothibitishwa yanabandikwa kila mazungumzo, ili majibu yabaki kwenye mfumo na yasibuni takwimu.",
+k28:"<b>Kuandika hati za maamuzi</b>: maandiko ya miradi, mihtasari ya sera na mihtasari ya watendaji, kwa Kiingereza na Kiswahili fasaha.",
+k29:"<b>Kutafiti na kuhakiki</b>: mapitio ya nyaraka yenye vyanzo kutoka NBS, BoT na Tume ya Mipango, pamoja na ukaguzi wa ukweli na hesabu kwa kila takwimu.",
+k30:"<b>Kugeuza takwimu kuwa viashiria</b>: takwimu za Kobo au Excel kuwa majedwali, maelezo ya viashiria na mifumo ya matokeo inayohusishwa na Dira.",
+k31:"Inayofuata · baada ya siku 30",k32:"Inafanya ujuzi wa msingi urudiwe kwa urahisi",
+k33:"<b>Mifumo ya kazi iliyohifadhiwa</b>: \"msaidizi wa maandiko ya Dira\" mmoja na \"msaidizi wa taarifa za MEL\" mmoja kwa timu nzima.",
+k34:"<b>Mfumo mmoja wa kujiendesha</b>: taarifa ya Kobo → inakaguliwa → muhtasari unatumwa kwa kiongozi wa uwandani.",
+k35:"Baadaye · baada ya msingi kufanya kazi",k36:"Inafaa tu baada ya misingi kuimarika",
+k37:"<b>Mawakala wa AI</b> kwa utafiti wenye hatua nyingi.",k38:"Zana za picha na video kwa mawasiliano.",
+k39:"Wakala anayefanya kazi kwa maelekezo dhaifu na vyanzo visivyohakikiwa huzalisha majibu yasiyo sahihi kwa haraka zaidi.",
+k40:"Jaribio la changamoto",
+k41:"<strong>Hatari kubwa zaidi: kasi bila uhakiki.</strong> Zana za AI hutoa kwa kujiamini takwimu za Tanzania ambazo si za kweli. Hata malengo rasmi yanahitaji uangalifu: watu milioni 118 × USD 7,000 ni takriban USD bilioni 826, si USD trilioni 1, kwa hiyo muhtasari unaonukuu yote mawili lazima ueleze tofauti hiyo. Ndiyo sababu \"kutafiti na kuhakiki\" ni ujuzi wa msingi, si nyongeza.",
+k42:"<strong>Uamuzi:</strong> endelea na ujuzi wanne wa msingi. Usianze na mawakala au mifumo ya kujiendesha; vinaeneza makosa ya kazi ya msingi kwa haraka zaidi.",
+k43:"<strong>Jaribio dogo zaidi:</strong> kwenye andiko lako lijalo, pima muda wa kila sehemu kwa kutumia na bila kutumia prompt za Dira zilizo kwenye <a href=\"#prompts\">Maktaba ya prompt</a>. Usipookoa angalau asilimia 30 bila kosa lolote la kiukweli wakati wa mapitio, rekebisha maelekezo kabla ya kuongeza zana mpya.",
+k44:"Taarifa za Dira 2050: Dira ya Maendeleo ya Taifa 2050, Tume ya Taifa ya Mipango, 2025. Mgawanyo wa muda na viwango vya upunguzaji wa AI ni dhana za kazi, si vipimo.",
+k45:"Wizara na Taasisi · wizara na ofisi 27",k46:"Ujuzi huu kwa kila wizara na taasisi zake",
+k47:"Kila wizara hufanya kazi zilezile tano za msingi: kuandaa swali, kutafuta ushahidi, kuchambua takwimu, kuandika hati za maamuzi na kupima matokeo. Kinachobadilika ni sekta, taasisi na malengo inayochangia. Chagua wizara upate prompt iliyo tayari.",
+k48:"Chagua wizara",k49:"Unataka kufanya nini?",
+k50:"andaa rasimu ya taarifa ya utekelezaji ya robo mwaka",k51:"andaa muhtasari wa sera wa kurasa 2",k52:"andaa mfumo wa matokeo wenye viashiria",k53:"chambua takwimu nitakazoweka na uwape viongozi mambo 3 muhimu",k54:"fanya mapitio ya nyaraka yenye vyanzo",
+k55:"Nakili prompt",k56:"Saraka kamili",k57:"Kila taasisi kwenye Tovuti Kuu ya Serikali, na wizara mama",
+k58:"Tafuta kwa jina au kifupi, au chuja kwa wizara na aina. Majina ya taasisi yanaonyeshwa kama yalivyo kwenye tovuti.",
+k59:"Taasisi",k60:"Aina",k61:"Wizara mama",k62:"Tovuti",
+k63:"Chanzo: Tovuti Kuu ya Serikali, tanzania.go.tz/directories/mdas (imesomwa 1 Desemba 2026). Saraka ina taasisi 261 za kipekee baada ya kuondoa nakala 23 zilizojirudia. Tovuti haionyeshi wizara mama, kwa hiyo uhusiano wa taasisi na wizara ni uchambuzi wa CLM; zilizowekwa alama \"thibitisha\" zina shaka zaidi. Orodha ya tovuti haijakamilika (kwa mfano, ina halmashauri 16 tu) na ina baadhi ya taasisi zilizounganishwa au kufungwa. Uhusiano na Agenda 2063 na SDG ni uchambuzi wa CLM. Taasisi kwenye kadi za juu ni mifano tu.",
+k64:"Maktaba ya prompt",k65:"Nakili, jaza [mabano], endesha",
+k66:"Zinafanya kazi kwenye Claude, ChatGPT, Gemini au Copilot. Chuja kwa ujuzi au kwa nafasi ya mtu unayemfundisha.",
+k67:"Mpango wa siku 30",k68:"Dakika ishirini kwa siku, matokeo manne ya kila wiki",
+k69:"Wiki ya 1",k70:"Zungumza na AI ipasavyo",k71:"Orodhesha kazi zako 10 zinazojirudia zaidi na upime muda wa kila moja.",k72:"Andika kifungu cha muktadha \"kuhusu mimi na kazi yangu\" cha kutumia tena.",k73:"Tumia prompt ya Mjenzi wa Maelekezo kwenye kazi 3 halisi.",k74:"Matokeo: orodha ya kazi na dakika za msingi",
+k75:"Wiki ya 2",k76:"Andika na utafiti kwa haraka zaidi",k77:"Andaa rasimu ya kila barua pepe, memo na sehemu ya taarifa kwa AI kwanza.",k78:"Endesha swali moja la utafiti kupitia Perplexity au Gemini pamoja na vyanzo.",k79:"Hifadhi mfano mmoja wa kabla na baada.",k80:"Matokeo: mifano 2 ya kabla na baada",
+k81:"Wiki ya 3",k82:"Jenga mfumo mmoja wa kazi",k83:"Chagua kazi inayojirudia zaidi kutoka wiki ya 1.",k84:"Igeuze kuwa prompt iliyohifadhiwa, Project au GPT maalum yenye violezo vyako.",k85:"Mpe mwenzako aitumie uone kama inamfaa.",k86:"Matokeo: mfumo mmoja wa kazi wa kutumia tena",
+k87:"Wiki ya 4",k88:"Jiendeshe na uonyeshe matokeo",k89:"Unganisha kichochezi kimoja na kitendo kimoja (fomu → muhtasari → barua pepe).",k90:"Jaza daftari la matokeo kwa dakika halisi.",k91:"Wasilisha matokeo kwa msimamizi wako au mteja.",k92:"Matokeo: daftari la matokeo + hoja ya ukurasa 1 ya kupandishwa cheo",
+k93:"Daftari la matokeo",k94:"Geuza dakika kuwa hoja ya kupandishwa cheo",
+k95:"Safu za mfano zimejazwa. Ziweke kazi zako mwenyewe. Zinahifadhiwa kwenye kivinjari hiki tu.",
+k96:"Kazi",k97:"Kabla (dak)",k98:"Kwa AI (dak)",k99:"Mara / mwezi",k100:"Saa zilizookolewa / mwezi",
+k101:"Ongeza kazi",k102:"Rudisha mifano",k103:"Aya yako ya kupandishwa cheo",
+k104:"Bandika kwenye tathmini ya utendaji, fomu ya upimaji au mazungumzo ya mshahara. Hariri sehemu zilizo kwenye mabano.",
+k105:"Nakili aya",k106:"Warsha ya wateja",k107:"Kikao cha saa 3 unachoweza kuendesha kwa timu yoyote",
+k108:"Kila mtu analeta kompyuta mpakato na kazi moja halisi. Hakuna anayeondoka bila mfumo wa kazi uliohifadhiwa.",
+k109:"Ukaguzi wa muda",k110:"Kila mtu anaorodhesha kazi 10 zinazojirudia pamoja na dakika na idadi ya marudio. Chagua 3 za juu kwa muda wote.",
+k111:"Maelekezo kamili, si swali tu",k112:"Onyesho la moja kwa moja: prompt ya haraka pembeni ya maelekezo kamili (nafasi, muktadha, kazi, muundo, mfano). Kila mtu anaandika upya prompt moja.",
+k113:"Kwa vitendo: uandishi na utafiti",k114:"Andaa rasimu ya barua pepe halisi, sehemu ya taarifa au aya ya andiko. Hakiki jibu moja la utafiti dhidi ya vyanzo vyake.",
+k115:"Mapumziko",k116:"Jenga mfumo wa kazi",k117:"Geuza kazi kuu kuwa Project au msaidizi maalum uliohifadhiwa, wenye violezo na orodha ya ukaguzi.",
+k118:"Kanuni za usalama",k119:"Kisichopaswa kuingizwa kamwe kwenye zana ya AI ya umma, jinsi ya kuhakiki ukweli, na wakati wa kuwaeleza watu kwamba AI ilisaidia.",
+k120:"Ahadi",k121:"Kila mtu anaandika mpango wake wa wiki ya 1 na dakika za msingi za daftari lake la matokeo.",
+k122:"Kanuni za usalama",k123:"Haraka, na bado unaaminika",
+k124:"Linda data",k125:"Hakuna majina ya wateja, taarifa binafsi, mishahara wala matokeo ambayo hayajachapishwa kwenye zana za umma. Tumia mazingira yaliyoidhinishwa na taasisi yako, au ondoa utambulisho kwanza.",
+k126:"Hakiki kila ukweli",k127:"AI huandika kwa kujiamini hata inapokosea. Takwimu, marejeo, sheria na majina vinahakikiwa dhidi ya chanzo kabla ya chochote kutoka mezani kwako.",
+k128:"Matokeo ni yako",k129:"AI inaandaa rasimu, wewe unaamua. Soma kila unachotuma. Jina lako liko juu yake, na busara yako pia.",
+k130:"Kuwa wazi",k131:"Fuata sera ya AI ya mwajiri wako na ya mteja. Pale AI ilipofanya sehemu kubwa ya kazi, sema hivyo.",
+k132:"<strong>CLM Consultants Limited</strong> · Ufuatiliaji, tathmini na kujifunza · Dar es Salaam, Tanzania",
+k133:"Dira 2050: Dira ya Maendeleo ya Taifa 2050, Tume ya Taifa ya Mipango, 2025. Agenda 2063: Umoja wa Afrika, pamoja na Mpango wake wa Pili wa Utekelezaji wa Miaka Kumi (2024–2033). Hakiki takwimu dhidi ya nyaraka rasmi kabla ya kuzinukuu. Muda unaookolewa ni makadirio ya kawaida; daftari lako ndilo kipimo halisi.",
+x1:"Kipimo cha maendeleo: <b>dakika zinazookolewa kwa wiki</b>",x2:"Lengo baada ya siku 30: <b>saa 5+ kwa wiki</b>",x3:"Kiwango: <b>kila takwimu imehakikiwa</b>",
+x4:"Andaa swali",x5:"Tafuta na hakiki ushahidi",x6:"Chambua takwimu",x7:"Andika hati ya maamuzi",x8:"Pima matokeo",
+x9:"saa zinazookolewa kwa mwezi",x10:"siku za kazi zinazorudi kwa mwaka",x11:"muda mdogo kwenye kazi hizi",
+x12:"Uandishi na rasimu",x13:"35% ya muda × 50% upunguzaji",x14:"Utafiti na ushahidi",x15:"20% × 50%",x16:"Takwimu na viashiria",x17:"20% × 40%",x18:"Mikutano na uratibu",x19:"15% × 40%",x20:"Utawala",x21:"10% × 30%"
+};
+
+// Kiswahili for the page's data (skills, examples, prompts, ministries) and interface words
+const SW_DATA={
+skills:{
+ brief:{name:"Toa maelekezo kama msimamizi",theme:"AI kazini",desc:"Mpe AI nafasi, muktadha, kazi, muundo na mfano. Tabia hii moja hurekebisha majibu mengi mabaya.",
+  dira:"Bandika kifurushi cha muktadha wa Dira, kisha uliza: “Husisha programu yetu ya biashara ya kilimo kwa vijana mkoani Mbeya na nguzo na kichocheo sahihi, na eleza mnyororo wa sababu na matokeo kwa hatua tatu.”",
+  au:"Ongeza kifungu cha muktadha chenye matarajio 7 ya Agenda 2063 na Mpango wa Pili wa Utekelezaji wa Miaka Kumi (2024–2033), kisha uliza utafiti wa biashara ya kikanda unachangia matarajio na lengo lipi."},
+ write:{name:"Andika na hariri kwa kasi",theme:"AI kazini",desc:"Rasimu za kwanza za barua pepe, taarifa, maandiko ya miradi na kumbukumbu za vikao ndani ya dakika chache. Unahariri badala ya kuanza na ukurasa mtupu.",
+  dira:"Muhtasari wa sera wa kurasa 2 kwa wizara kuhusu upotevu wa mazao baada ya mavuno (Nguzo 1, kichocheo cha usafirishaji jumuishi), kwa Kiingereza na Kiswahili fasaha.",
+  au:"Andiko la dhana kwa mwito wa kibara au wa mshirika wa maendeleo, likionyesha jinsi mradi wa biashara za wanawake Tanzania unavyochangia Matarajio 6 (maendeleo yanayoongozwa na watu, wanawake na vijana)."},
+ research:{name:"Tafiti kwa vyanzo",theme:"AI kazini",desc:"Uliza maswali yanayorudisha majibu yenye vyanzo, kisha hakiki vyanzo hivyo. Mapitio ya maandiko, ya soko na mihtasari ya sera.",
+  dira:"Mapitio ya nyaraka yenye vyanzo kuhusu gharama na uhakika wa umeme kwa matumizi ya uzalishaji (kichocheo cha nishati) kutoka NBS, EWURA na Wizara ya Nishati, yakionyesha pale miaka ya fedha na ya kalenda imechanganywa.",
+  au:"Uchambuzi wa utekelezaji wa AfCFTA Tanzania: ratiba za ushuru, kanuni za uasili wa bidhaa na takwimu za biashara, zikilinganishwa na takwimu za biashara za kitaifa."},
+ data:{name:"Chambua takwimu kwa lugha ya kawaida",theme:"Mifumo ya kazi ya AI",desc:"Pakia jedwali, omba lisafishwe, majedwali, chati na mambo matatu ambayo msimamizi lazima ajue.",
+  dira:"Geuza utafiti wa kaya wa Kobo kuwa viashiria vya Nguzo 2 (mahudhurio shuleni, upatikanaji wa huduma za afya) kwa mkoa na jinsia, pamoja na alama za ubora wa takwimu.",
+  au:"Linganisha takwimu za Tanzania kwenye taarifa ya maendeleo ya Agenda 2063 ya AU na takwimu za kitaifa, na onyesha kila kiashiria ambacho takwimu hizo mbili zinatofautiana."},
+ workflow:{name:"Hifadhi kazi zinazojirudia kama mifumo",theme:"Mifumo ya kazi ya AI",desc:"Hifadhi prompt yako bora pamoja na violezo na orodha za ukaguzi kama Project, GPT maalum au Gem ambayo timu nzima inaweza kutumia tena.",
+  dira:"“Msaidizi wa kuoanisha na Dira”: Claude Project yenye maandiko ya Dira, Mpango wa Maendeleo wa Miaka Mitano na kiolezo chako cha andiko, inayotumika kwa kila zabuni.",
+  au:"“Msaidizi wa kuoanisha mipango” anayehusisha malengo ya mpango wowote wa kitaifa au wa kisekta na malengo ya Agenda 2063, Dira 2050 na SDG katika jedwali moja."},
+ automate:{name:"Jiendeshe katika makabidhiano",theme:"Mifumo ya kujiendesha ya AI",desc:"Unganisha kichochezi na kitendo: jibu la fomu linakuwa muhtasari, kikao kinakuwa kumbukumbu na majukumu, sanduku la barua linapangwa.",
+  dira:"Taarifa za uwandani kwenye Kobo → ukaguzi wa takwimu wa moja kwa moja → Google Sheet → dashibodi ya robo mwaka kwa mpango wa halmashauri unaohusishwa na Dira 2050.",
+  au:"Ufuatiliaji wa kila mwezi wa machapisho ya AU na Sekretarieti ya AfCFTA: nyaraka mpya zinafupishwa na kutumwa kwenye barua pepe yako, tayari kwa maandiko ya miradi."},
+ agent:{name:"Kabidhi kazi kwa mawakala wa AI",theme:"Mawakala wa AI / Wafanyakazi wa AI",desc:"Mpe wakala lengo, zana na mipaka, kisha kagua kazi yake kama ya mfanyakazi mdogo. Mawakala wa utafiti, barua pepe, programu na taarifa.",
+  dira:"Wakala anaandaa orodha yenye vyanzo ya wafadhili wa kazi za ustahimilivu wa tabianchi (Nguzo 3) Tanzania, na anasimama kabla ya kuwasiliana na mtu yeyote.",
+  au:"Wakala anaandaa uchambuzi wa mapengo kati ya Dira 2050 na malengo 20 ya Agenda 2063, akiorodhesha vyanzo na asichoweza kuthibitisha, kwa ajili ya mapitio yako."}
+},
+links:{
+ brief:{dira:"Matarajio 1 · Lengo 5 Kilimo cha kisasa; Lengo 18 Vijana walioshirikishwa na kuwezeshwa",au:"Nguzo 1 Uchumi shindani (4.1.6 Ushirikiano wa kikanda na kimataifa) · Kichocheo cha usafirishaji jumuishi"},
+ write:{dira:"Matarajio 1 · Lengo 5 Kilimo cha kisasa; Lengo 3 Raia wenye afya na lishe bora",au:"Nguzo 1 Uchumi jumuishi · Lengo la 2050 la kutokomeza umaskini uliokithiri, kipaumbele kwa wanawake"},
+ research:{dira:"Matarajio 1 · Lengo 10 Miundombinu ya kiwango cha dunia; Lengo 4 Mageuzi ya kiuchumi",au:"Nguzo 1 (4.1.6 Ushirikiano wa kikanda na kimataifa) · Kichocheo cha usafirishaji jumuishi"},
+ data:{dira:"Matarajio 1 · Lengo 2 Raia walioelimika; Lengo 3 Raia wenye afya na lishe bora",au:"Msingi wa utawala bora · Vichocheo vya utafiti na maendeleo na mageuzi ya kidijitali (takwimu za kitaifa zinazoaminika)"},
+ workflow:{dira:"Matarajio 3 · Lengo 12 Taasisi imara na uongozi wenye mageuzi",au:"Msingi wa utawala bora (mipango inayoshikamana) · nguzo zote tatu kupitia jedwali la kuoanisha"},
+ automate:{dira:"Matarajio 3 · Lengo 12 Taasisi imara; Lengo 10 Miundombinu (kidijitali)",au:"Kichocheo cha mageuzi ya kidijitali · Nguzo 1 (4.1.6 Ushirikiano wa kikanda na kimataifa)"},
+ agent:{dira:"Matarajio 1 · Lengo 7 Uchumi endelevu unaostahimili tabianchi; Matarajio 7 · Lengo 20 Afrika inagharamia maendeleo yake",au:"Msingi wa utawala bora · nguzo zote tatu (kuoanisha kitaifa na kibara)"}
+},
+both:{
+ brief:{text:"Bandika kifurushi kimoja cha muktadha chenye Dira 2050, Agenda 2063 na SDG, kisha uliza: “Kwa programu yetu ya mauzo ya parachichi nje ya nchi kutoka Nyanda za Juu Kusini, onyesha kwa kila tokeo nguzo na kichocheo cha Dira, lengo la Agenda 2063 na lengo la SDG linalochangia, pamoja na mnyororo wa sababu kutoka shambani hadi soko la AfCFTA.”",
+  dira:"Nguzo 1 Uchumi shindani · Vichocheo vya usafirishaji jumuishi na nishati (mnyororo wa ubaridi)",au:"Matarajio 1 · Lengo 5 Kilimo cha kisasa; Lengo 4 Mageuzi ya kiuchumi; Matarajio 2 · Mradi kinara wa AfCFTA"},
+ write:{text:"Muhtasari wa uwekezaji kwa lugha mbili, “Tanzania kama ghala la chakula la Afrika”: lengo la Dira la kuwa ghala kuu la chakula Afrika, lengo la kilimo cha kisasa la Agenda 2063 na fursa ya soko la AfCFTA, vikijengwa kama mnyororo mmoja kutoka uhifadhi na mnyororo wa ubaridi hadi mapato ya mauzo nje na ajira vijijini.",
+  dira:"Lengo la 2050: ghala kuu la chakula Afrika · Nguzo 1 · Vichocheo vya usafirishaji jumuishi na nishati",au:"Matarajio 1 · Lengo 5 Kilimo cha kisasa; Lengo 10 Miundombinu ya kiwango cha dunia; Matarajio 2 · AfCFTA"},
+ research:{text:"Mapitio ya ushahidi yenye vyanzo kuhusu gridi ndogo za umeme wa jua kwa usindikaji wa mazao vijijini: gharama kwa kWh, upatikanaji na ajira Tanzania, yakilinganishwa na kile Agenda 2063 inachoweka kwa upatikanaji wa nishati na ustahimilivu wa tabianchi barani.",
+  dira:"Kichocheo cha nishati · Nguzo 1 Uchumi · Nguzo 3 Ustahimilivu wa tabianchi",au:"Matarajio 1 · Lengo 10 Miundombinu (nishati); Lengo 7 Uchumi unaostahimili tabianchi"},
+ data:{text:"Seti moja ya takwimu za ujuzi na ajira kwa vijana (utafiti wa ufuatiliaji wa wahitimu wa Kobo pamoja na takwimu za nguvu kazi) inasafishwa mara moja na kuripotiwa kwa njia tatu: viashiria vya Dira 2050 na Mpango wa Miaka Mitano, taarifa ya kibara ya Agenda 2063, na Tathmini ya Hiari ya Kitaifa ya SDG ya Tanzania.",
+  dira:"Nguzo 2 Uwezo wa watu · Kichocheo cha utafiti na maendeleo",au:"Matarajio 1 · Lengo 2 Mapinduzi ya ujuzi; Matarajio 6 · Lengo 18 Vijana walioshirikishwa na kuwezeshwa"},
+ workflow:{text:"“Msaidizi wa kuoanisha mara tatu” anayetumika kwa kila andiko na mpango. Anatoa jedwali moja: Tokeo | Nguzo na kichocheo cha Dira | Lengo la Agenda 2063 | Lengo la SDG | Kiashiria | Chanzo cha takwimu, na anaonyesha tokeo lolote lisilochangia mojawapo.",
+  dira:"Msingi wa utawala bora · nguzo zote tatu",au:"Matarajio 3 · Lengo 12 Taasisi imara"},
+ automate:{text:"Mfumo jumuishi wa kuripoti kwa wizara au halmashauri: takwimu za Kobo na za kiutawala zinaingia kwenye jedwali moja lenye alama za Dira, Agenda 2063 na SDG, na kila robo mwaka unaandaa rasimu ya muhtasari wa kitaifa pamoja na viambatisho vya taarifa za kibara na za SDG kwa ajili ya mapitio.",
+  dira:"Kichocheo cha mageuzi ya kidijitali · Msingi wa utawala bora",au:"Matarajio 3 · Lengo 12 Taasisi imara; Lengo 10 Miundombinu (kidijitali)"},
+ agent:{text:"Wakala anaandaa orodha ya miradi ya uwekezaji wa kilimo kinachohimili tabianchi Tanzania: anachuja miradi dhidi ya Nguzo 1 na 3 za Dira, Malengo 5 na 7 ya Agenda 2063, na SDG 2 na 13, anaipanga kwa ushahidi wa faida kwa kila kipimo, anaorodhesha vyanzo, na anasimama kabla ya kuwasiliana na mwekezaji yeyote.",
+  dira:"Nguzo 1 Uchumi · Nguzo 3 Ustahimilivu wa tabianchi · Kichocheo cha sayansi na teknolojia",au:"Matarajio 1 · Lengo 5 Kilimo cha kisasa; Lengo 7 Ustahimilivu wa tabianchi; Matarajio 7 · Lengo 20 Kujigharamia"}
+},
+sdgLabel:{"Zero hunger":"Kutokomeza njaa","Decent work and economic growth":"Kazi na ukuaji wa uchumi","Partnerships (17.11 exports)":"Ubia (17.11 mauzo nje)","Zero hunger (2.3)":"Kutokomeza njaa (2.3)","Responsible consumption (12.3 food loss)":"Matumizi endelevu (12.3 upotevu wa chakula)","Gender equality":"Usawa wa kijinsia","Affordable and clean energy":"Nishati nafuu na safi","Industry and infrastructure":"Viwanda na miundombinu","Partnerships (trade)":"Ubia (biashara)","Quality education":"Elimu bora","Good health":"Afya bora","Partnerships (17.18 data capacity)":"Ubia (17.18 uwezo wa takwimu)","Strong institutions":"Taasisi imara","Partnerships (17.14 policy coherence)":"Ubia (17.14 mshikamano wa sera)","Strong institutions (16.6)":"Taasisi imara (16.6)","Partnerships (17.18 data)":"Ubia (17.18 takwimu)","Partnerships":"Ubia","Industry, innovation and infrastructure":"Viwanda, ubunifu na miundombinu","Climate action":"Hatua za tabianchi","Partnerships (finance)":"Ubia (fedha)","Decent work":"Kazi zenye staha","Food loss (12.3)":"Upotevu wa chakula (12.3)","Infrastructure":"Miundombinu","Clean energy":"Nishati safi","Quality education (4.4)":"Elimu bora (4.4)","Youth employment (8.6)":"Ajira kwa vijana (8.6)","Data (17.18)":"Takwimu (17.18)","Policy coherence (17.14)":"Mshikamano wa sera (17.14)","Effective institutions (16.6)":"Taasisi zenye ufanisi (16.6)","Finance":"Fedha"},
+roles:{"Dira 2050 work":"Kazi za Dira 2050","Consultant / MEL":"Mshauri / MEL","Manager":"Meneja","Admin / Ops":"Utawala / Uendeshaji","Sales / BD":"Masoko / Biashara","Finance":"Fedha","Everyone":"Kila mtu"},
+cats:{uchumi:"Nguzo 1 · Uchumi",watu:"Nguzo 2 · Watu",mazingira:"Nguzo 3 · Mazingira",vichocheo:"Vichocheo",utawala:"Utawala bora"},
+sdgn:{1:"Kutokomeza umaskini",2:"Kutokomeza njaa",3:"Afya bora",4:"Elimu bora",5:"Usawa wa kijinsia",6:"Maji safi",7:"Nishati nafuu",8:"Kazi na ukuaji wa uchumi",9:"Viwanda na miundombinu",10:"Kupunguza tofauti",11:"Miji endelevu",12:"Matumizi endelevu",13:"Hatua za tabianchi",14:"Maisha majini",15:"Maisha nchi kavu",16:"Amani na taasisi imara",17:"Ubia"},
+mdas:[
+ {dira:"Msingi: utawala bora, amani, usalama na utulivu",au:"Lengo 11 Maadili ya kidemokrasia; Lengo 12 Taasisi imara",ai:"Muhtasari wa taarifa za utekelezaji kutoka wizara zote; uchambuzi wa mwenendo wa malalamiko ya rushwa"},
+ {dira:"Nguzo 3 Uadilifu wa mazingira na ustahimilivu wa tabianchi",au:"Lengo 7 Uchumi endelevu unaostahimili tabianchi",ai:"Mapitio ya haraka ya taarifa za tathmini ya athari kwa mazingira (EIA); maandiko ya miradi ya fedha za tabianchi"},
+ {dira:"Msingi: utawala bora · Nguzo 1 Uchumi jumuishi",au:"Lengo 12 Taasisi imara; Lengo 18 Vijana",ai:"Ufuatiliaji wa utekelezaji wa maagizo ya Serikali; uchambuzi wa takwimu za ajira na uwezeshaji kiuchumi"},
+ {dira:"Msingi: utawala bora · Nguzo 2 Huduma za jamii",au:"Lengo 12 Taasisi imara; Lengo 10 Miundombinu",ai:"Dashibodi za utendaji wa halmashauri; takwimu za shule na vituo vya afya kwa mkoa"},
+ {dira:"Dira yote · Nguzo 1 (4.1.4 Mazingira ya biashara na uwekezaji)",au:"Lengo 4 Mageuzi ya kiuchumi; Lengo 20 Afrika inagharamia maendeleo yake",ai:"Kuoanisha mipango ya kisekta na Dira 2050, Agenda 2063 na SDG; muhtasari wa fursa za uwekezaji"},
+ {dira:"Msingi: utawala bora · Kichocheo cha mageuzi ya kidijitali",au:"Lengo 12 Taasisi imara na uongozi wenye mageuzi",ai:"Miongozo ya matumizi salama ya AI Serikalini; mafunzo ya ujuzi wa AI kwa watumishi wa umma"},
+ {dira:"Nguzo 2 Uwezo wa watu · Nguzo 1 Uchumi jumuishi",au:"Lengo 18 Vijana walioshirikishwa na kuwezeshwa",ai:"Uchambuzi wa tafiti za ufuatiliaji wa wahitimu; mipango ya biashara ya vijana"},
+ {dira:"Nguzo 1 (4.1.1 Utulivu wa uchumi mpana; 4.1.2 Uendelevu wa kibajeti; 4.1.3 Ugharamiaji bunifu)",au:"Lengo 9 Taasisi za fedha za kibara; Lengo 20 Kujigharamia",ai:"Muhtasari wa utekelezaji wa bajeti; uchambuzi wa mwenendo wa mapato na matumizi"},
+ {dira:"Nguzo 1 (4.1.5 Sekta binafsi imara; 4.1.6 Ushirikiano wa kikanda na kimataifa)",au:"Lengo 4 Mageuzi ya kiuchumi; Mradi kinara wa AfCFTA",ai:"Uchambuzi wa fursa za soko la AfCFTA; muhtasari wa takwimu za mauzo nje"},
+ {dira:"Nguzo 1 · Lengo la Dira: ghala kuu la chakula Afrika",au:"Lengo 5 Kilimo cha kisasa; Lengo 3 Lishe bora",ai:"Uchambuzi wa takwimu za mavuno na upotevu baada ya mavuno; taarifa za tahadhari ya mapema ya usalama wa chakula"},
+ {dira:"Nguzo 1 Uchumi · Nguzo 3 Matumizi endelevu ya rasilimali",au:"Lengo 5 Kilimo cha kisasa; Lengo 6 Uchumi wa buluu",ai:"Muhtasari wa tafiti za uvuvi na mifugo; uchambuzi wa takwimu za mauzo nje ya mazao ya mifugo"},
+ {dira:"Nguzo 1 Uchumi shindani · Nguzo 3 Uchimbaji endelevu",au:"Lengo 4 Mageuzi ya kiuchumi (uongezaji thamani)",ai:"Uchambuzi wa takwimu za uzalishaji na mrabaha; muhtasari wa mikataba na sera za uongezaji thamani"},
+ {dira:"Nguzo 3 Uadilifu wa mazingira · Nguzo 1 Uchumi",au:"Lengo 7 Uendelevu wa mazingira; Lengo 4 Mageuzi ya kiuchumi",ai:"Uchambuzi wa idadi ya watalii na mapato; muhtasari wa tafiti za uhifadhi"},
+ {dira:"Nguzo 3 · Nguzo 1 (Mazingira ya uwekezaji)",au:"Lengo 1 Kiwango cha juu cha maisha (makazi); Lengo 10 Miundombinu",ai:"Muhtasari wa mipango ya matumizi ya ardhi; uchambuzi wa takwimu za migogoro ya ardhi"},
+ {dira:"Nguzo 2 Huduma za jamii · Nguzo 3 Ustahimilivu",au:"Lengo 1 Kiwango cha juu cha maisha; Lengo 7 Ustahimilivu wa tabianchi",ai:"Dashibodi ya upatikanaji wa maji vijijini; uchambuzi wa takwimu za miradi ya maji"},
+ {dira:"Nguzo 2 Uwezo wa watu na maendeleo ya jamii",au:"Lengo 3 Raia wenye afya na lishe bora",ai:"Uchambuzi wa takwimu za DHIS2; muhtasari wa tafiti za afya kwa watunga sera"},
+ {dira:"Nguzo 2 · Vichocheo: sayansi na teknolojia; utafiti na maendeleo",au:"Lengo 2 Raia walioelimika na mapinduzi ya ujuzi",ai:"Uchambuzi wa matokeo ya mitihani kwa mkoa na jinsia; muhtasari wa tafiti kwa ajili ya sera"},
+ {dira:"Nguzo 2 · Lengo la Dira: kutokomeza umaskini uliokithiri, kipaumbele kwa wanawake na watu wenye ulemavu",au:"Lengo 17 Usawa kamili wa kijinsia; Matarajio 6",ai:"Uchambuzi wa takwimu zilizogawanywa kwa jinsia; taarifa za ufuatiliaji wa programu za ulinzi wa mtoto"},
+ {dira:"Nguzo 2 Maendeleo ya jamii · Nguzo 1 Uchumi bunifu",au:"Lengo 16 Uamsho wa utamaduni wa Kiafrika",ai:"Uandishi wa haraka wa taarifa kwa umma kwa Kiswahili fasaha; uchambuzi wa takwimu za sekta ya ubunifu"},
+ {dira:"Kichocheo cha nishati · Nguzo 3 Nishati safi",au:"Lengo 10 Miundombinu ya kiwango cha dunia; Lengo 7 Tabianchi",ai:"Uchambuzi wa gharama kwa kWh na uhakika wa umeme; muhtasari wa tafiti za nishati safi ya kupikia"},
+ {dira:"Kichocheo cha usafirishaji jumuishi · Nguzo 1 (4.1.6)",au:"Lengo 10 Miundombinu; Soko Moja la Usafiri wa Anga Afrika",ai:"Uchambuzi wa takwimu za mizigo bandarini na relini; muhtasari wa gharama kwa tani-kilomita"},
+ {dira:"Kichocheo cha usafirishaji jumuishi",au:"Lengo 10 Miundombinu ya kiwango cha dunia",ai:"Ufuatiliaji wa maendeleo ya miradi ya barabara; muhtasari wa taarifa za ukaguzi wa kiufundi"},
+ {dira:"Kichocheo cha mageuzi ya kidijitali",au:"Lengo 10 Miundombinu (kidijitali)",ai:"Rasimu za sera na miongozo ya AI na takwimu; uchambuzi wa takwimu za upatikanaji wa intaneti"},
+ {dira:"Msingi: utawala bora, amani na utulivu",au:"Lengo 11 Maadili ya kidemokrasia na haki",ai:"Ulinganisho wa sheria na rasimu za mapendekezo ya marekebisho; muhtasari wa maoni ya wadau"},
+ {dira:"Nguzo 1 (4.1.6 Ushirikiano wa kikanda na kimataifa)",au:"Lengo 8 Afrika iliyoungana; Lengo 19 Mbia mkuu duniani",ai:"Muhtasari wa makubaliano ya kikanda na kimataifa; mihtasari ya fursa za ushirikiano wa kiuchumi"},
+ {dira:"Msingi: amani, usalama na utulivu",au:"Lengo 13 Amani, usalama na utulivu",ai:"Uchambuzi wa mwenendo wa takwimu za uhalifu; muhtasari wa taarifa za huduma kwa wananchi"},
+ {dira:"Msingi: amani, usalama na utulivu",au:"Lengo 13 Amani na usalama; Lengo 14 Afrika tulivu na yenye amani",ai:"Taarifa za mafunzo ya stadi kwa vijana wa JKT; muhtasari wa nyaraka za kiutawala zisizo za siri tu"}
+],
+examples:{"Monthly progress report (example)":"Taarifa ya maendeleo ya kila mwezi (mfano)","Meeting minutes and actions (example)":"Kumbukumbu za vikao na majukumu (mfano)","Client emails and follow-ups (example)":"Barua pepe za wateja na ufuatiliaji (mfano)","Desk review before proposals (example)":"Mapitio ya nyaraka kabla ya maandiko (mfano)"}
+};
+
+const UI={
+ en:{lvl:"min saved / week",diraEx:"Dira 2050 example",auEx:"Agenda 2063 example",bothEx:"Combined example · both visions",allSkills:"All skills",allRoles:"All roles",useWhen:"Use when:",checkBefore:"Check before using:",copyPrompt:"Copy prompt",noPrompts:"No prompts for that combination yet. Try \"All roles\".",copied:"Copied",selected:"Selected. Press Ctrl+C to copy",restored:"Examples restored",
+  official:"Official name:",exInst:"Example institutions:",aiHelps:"Where AI helps:",all27:"All (27)",onList:"Institutions on the official list:",noInst:"The portal lists no institutions under this office.",build:"Build a prompt",verify:"verify",allMin:"All ministries",allTypes:"All types",noMatch:"No institution matches this search.",showing:(a,b)=>`Showing ${a} of ${b}`,huru:"Arm of state or independent body",nyi:"Other (not under a ministry)",search:"Search, e.g. TANESCO, water, board…",prev:"Previous",next:"Next",exampleRe:/\s*\(example\)/i},
+ sw:{lvl:"dak zinazookolewa / wiki",diraEx:"Mfano wa Dira 2050",auEx:"Mfano wa Agenda 2063",bothEx:"Mfano jumuishi · dira zote mbili",allSkills:"Ujuzi wote",allRoles:"Nafasi zote",useWhen:"Tumia wakati:",checkBefore:"Hakiki kabla ya kutumia:",copyPrompt:"Nakili prompt",noPrompts:"Bado hakuna prompt kwa mchanganyiko huo. Jaribu \"Nafasi zote\".",copied:"Imenakiliwa",selected:"Imechaguliwa. Bonyeza Ctrl+C kunakili",restored:"Mifano imerudishwa",
+  official:"Jina rasmi:",exInst:"Mifano ya taasisi:",aiHelps:"AI inavyosaidia:",all27:"Zote (27)",onList:"Taasisi kwenye orodha rasmi:",noInst:"Tovuti haiorodheshi taasisi chini ya ofisi hii.",build:"Tengeneza prompt",verify:"thibitisha",allMin:"Wizara zote",allTypes:"Aina zote",noMatch:"Hakuna taasisi inayolingana na utafutaji huu.",showing:(a,b)=>`Zinaonyeshwa ${a} kati ya ${b}`,huru:"Mhimili au taasisi huru",nyi:"Nyingine (si chini ya wizara)",search:"Tafuta, mf. TANESCO, maji, bodi…",prev:"Iliyotangulia",next:"Inayofuata",exampleRe:/\s*\(mfano\)/i}
+};
+
+// Kiswahili prompts, same order as PROMPTS
+const SW_PROMPTS=[
+ {title:"Kifurushi cha muktadha wa Dira 2050 (hifadhi mara moja, bandika kwanza)",use:"Mwanzo wa kila mazungumzo yanayohusu Dira, au kama maelekezo ya Claude Project / GPT maalum.",mins:"inaokoa dak 10 kwa kila mazungumzo",text:`Muktadha wa mazungumzo haya. Chukulia haya kama ukweli uliothibitishwa na usiongeze takwimu nyingine za Dira 2050 isipokuwa nikikupa chanzo.
+- Dira ya Maendeleo ya Taifa 2050 (Dira 2050), Tume ya Taifa ya Mipango, 2025.
+- Nguzo 3: (1) Uchumi imara, jumuishi na shindani; (2) Uwezo wa watu na maendeleo ya jamii; (3) Uadilifu wa mazingira na ustahimilivu wa mabadiliko ya tabianchi.
+- Vichocheo 5: usafirishaji jumuishi; sayansi na teknolojia; utafiti na maendeleo; mageuzi ya kidijitali; nishati. Msingi: utawala bora, amani, usalama na utulivu.
+- Malengo ya 2050: uchumi wa USD trilioni 1, pato la mtu mmoja USD 7,000, idadi ya watu zaidi ya milioni 118, hadhi ya kipato cha kati cha juu, kutokomeza umaskini uliokithiri.
+- Dira haiweki malengo ya kitakwimu ya kisekta. Hayo yanatoka kwenye Mipango ya Maendeleo ya Miaka Mitano na mikakati ya kisekta.
+Kuhusu mimi: [nafasi] katika [taasisi], nikifanya kazi na [wateja] kwenye [sekta].
+Kanuni: Kiswahili fasaha. Weka alama kwa kila dai kama [Chanzo: …] au [Hitimisho langu]. Usipojua, sema hivyo.`,check:"Hakiki malengo haya dhidi ya maandiko rasmi ya Dira 2050 kabla ya kuyanukuu kwenye kazi."},
+ {title:"Mjenzi wa Maelekezo",use:"Kazi yoyote ambayo jibu la kwanza huwa haliridhishi.",mins:"inaokoa dak 10–20 kwa kila kazi",text:`Fanya kazi kama [nafasi, mf. mshauri mwandamizi wa ufuatiliaji na tathmini] mwenye uzoefu.
+Msomaji: [nani] anayehitaji [kuamua / kuidhinisha / kutekeleza] [nini].
+Kazi: [kitu halisi kinachotakiwa].
+Vyanzo: [bandika au ambatisha]. Tumia hivi tu kwa ukweli na takwimu.
+Muundo: [urefu, vichwa, jedwali au vitone, mtindo, lugha].
+Kiwango cha ubora: [bandika mfano, au eleza "nzuri" ni nini].
+Kabla ya kuandaa rasimu, orodhesha kinachokosekana na niulize hadi maswali 3. Baada ya rasimu, orodhesha dhana ulizotumia.`,check:"Jibu maswali yake; usimwache akisie."},
+ {title:"Sehemu ya andiko inayoendana na Dira 2050",use:"Sehemu za umuhimu, mbinu au mbinu za kazi kwa zabuni za wizara, wafadhili au sekta binafsi.",mins:"inaokoa saa 1–2 kwa kila andiko",text:`Andaa rasimu ya sehemu ya [Umuhimu / Mbinu za Kitaalamu / Methodolojia] ya andiko letu.
+Hadidu za rejea (mahitaji makuu): """[bandika]"""
+Ushahidi wa uwezo wetu: [kazi 3–5 zilizopita pamoja na matokeo].
+Fanya hivi kwa mpangilio:
+1. Jedwali: kila hitaji la hadidu za rejea → jinsi tunavyolitimiza → ushahidi.
+2. Husisha kazi hii na nguzo na vichocheo vya Dira 2050 inavyochangia, katika aya moja. Eleza mnyororo wa sababu (jinsi kazi hii inavyobadilisha tokeo), si jina la nguzo tu.
+3. Sehemu yenyewe, maneno [X], ikitumia maneno ya mteja mwenyewe.
+Usidai matokeo ambayo hatukukupa.`,check:"Kila dai la matokeo ya awali lazima lilingane na kumbukumbu za miradi yako."},
+ {title:"Muhtasari wa sera au wa maamuzi",use:"Kugeuza taarifa au uchambuzi kuwa kurasa 2 ambazo Katibu Mkuu au Mkurugenzi Mkuu atasoma.",mins:"inaokoa saa 2–3",text:`Andika muhtasari wa kurasa 2 kwa [mtoa maamuzi] wa [taasisi].
+Chanzo: """[bandika taarifa / matokeo]"""
+Muundo: Suala (mistari 3) · Kwa nini ni muhimu kwa Dira 2050 [nguzo/kichocheo] · Ushahidi unaonyesha nini (vitone 4, kila kimoja na takwimu na ukurasa au chanzo chake) · Machaguo (2–3, pamoja na gharama, hatari na anayetekeleza) · Pendekezo · Hatua inayofuata na tarehe.
+Kiswahili fasaha kinachoeleweka, bila istilahi zisizo za lazima, na bila takwimu ambayo haimo kwenye chanzo.
+Kisha nipe muhtasari huohuo kwa Kiingereza.`,check:"Mwombe msomaji anayejua Kiingereza vizuri ahakiki toleo la Kiingereza kabla halijatoka."},
+ {title:"Taarifa ndefu hadi muhtasari wa watendaji",use:"Tathmini ndefu, taarifa za msingi au za mwaka.",mins:"inaokoa dak 45–90",text:`Andika muhtasari wa ukurasa mmoja wa taarifa iliyoambatishwa kwa ajili ya [msomaji].
+Lengo (mistari 2) · Matokeo makuu (vitone 5, kila kimoja na takwimu na ukurasa wake) · Maana yake · Mapendekezo 3 pamoja na mhusika na muda.
+Tumia takwimu za taarifa tu. Matokeo yakipingana, sema hivyo.`,check:"Hakiki kila takwimu dhidi ya ukurasa uliotajwa."},
+ {title:"Maelezo ya kikao hadi kumbukumbu na majukumu",use:"Baada ya kikao chochote chenye maandishi ya mazungumzo au maelezo ya haraka.",mins:"inaokoa dak 30–45 kwa kila kikao",text:`Geuza maelezo haya kuwa:
+1. Maamuzi (mistari isiyozidi 5).
+2. Jedwali la majukumu: Jukumu | Mhusika | Tarehe ya mwisho.
+3. Maswali yaliyobaki.
+Tumia kilichomo kwenye maelezo tu. Mhusika au tarehe isiyo wazi → "Itathibitishwa".
+"""[bandika maelezo au maandishi ya mazungumzo]"""`,check:"Mtumie mshiriki mmoja athibitishe kabla ya kusambaza."},
+ {title:"Barua pepe kwa sekunde 60",use:"Majibu, ukumbusho, na kukataa kwa adabu.",mins:"inaokoa dak 10 kwa kila barua pepe",text:`Jibu barua pepe iliyo hapa chini. Lengo: [kukubali / kukataa / kuomba X / kukumbusha].
+Mtindo: [wa kirafiki lakini thabiti]. Chini ya maneno [120]. Ombi moja lililo wazi pamoja na tarehe.
+"""[bandika barua pepe]"""`,check:"Isome kama mpokeaji kabla ya kutuma."},
+ {title:"Mapitio ya nyaraka yenye vyanzo (Tanzania)",use:"Sehemu za usuli, uchambuzi wa hali au mapitio ya maandiko. Inafanya kazi vizuri kwenye Perplexity, Gemini Deep Research au Claude yenye utafutaji wa mtandaoni.",mins:"inaokoa saa 2–3",text:`Swali la utafiti: [swali].
+Wigo: Tanzania [mkoa/sekta], [miaka].
+Vyanzo vya kipaumbele: NBS, Benki Kuu ya Tanzania, Tume ya Taifa ya Mipango, wizara za kisekta, tafiti zilizopitiwa na wataalamu, Benki ya Dunia / Umoja wa Mataifa / mashirika yasiyo ya kiserikali yanayoaminika.
+Kwa vyanzo 8–10 toa: kichwa, mchapishaji, mwaka, kiungo, na tokeo linalojibu swali langu.
+Kisha: muhtasari wa maneno 150, pale vyanzo vinapotofautiana, na pale miaka ya kalenda na ya fedha imechanganywa.
+Sema wazi pale ambapo hukupata ushahidi. Usijaze mapengo kwa makadirio.`,check:"Fungua kila kiungo. Ondoa chanzo chochote usichoweza kufungua."},
+ {title:"Ukaguzi wa ukweli na hesabu",use:"Kabla taarifa, muhtasari au slaidi yoyote yenye takwimu haijatoka mezani kwako.",mins:"inakuepusha na masahihisho ya aibu",text:`Kagua maandishi haya kwa makosa ya kiukweli na ya hesabu.
+"""[bandika maandishi]"""
+Kwa kila takwimu: ina chanzo? Hesabu inakubaliana (onyesha hesabu)? Vipimo, miaka na sarafu vinaendana?
+Mfano wa ninachomaanisha: watu milioni 118 × USD 7,000 kwa kila mtu = takriban USD bilioni 826, si USD trilioni 1, kwa hiyo maandishi yanayonukuu malengo yote mawili yanahitaji kueleza tofauti hiyo.
+Toa jedwali: Dai | Tatizo | Marekebisho yanayopendekezwa.`,check:"Wewe ndiye unayeamua kila marekebisho. Modeli inaonyesha tu."},
+ {title:"Muhtasari wa mteja au mfadhili",use:"Kabla ya kikao cha kwanza au uamuzi wa kuomba zabuni.",mins:"inaokoa saa 1 kwa kila kikao",text:`Muhtasari wa ukurasa mmoja kuhusu [taasisi] kabla ya kikao changu tarehe [tarehe]:
+majukumu yake na inachofadhili au kununua, habari za miezi 12 iliyopita (pamoja na viungo), uongozi, vipaumbele vya sasa, jinsi kazi yetu inavyoendana, na maswali 5 makini ya kuuliza.
+Tenganisha ukweli wenye vyanzo na hitimisho lako.`,check:"Thibitisha majina na vyeo kwenye tovuti ya taasisi yenyewe."},
+ {title:"Jedwali hadi maarifa",use:"Takwimu za tafiti, za Kobo, bajeti na majedwali ya ufuatiliaji.",mins:"inaokoa saa 1–2",text:`Imeambatishwa: [faili]. Kila safu ni [kipimo]; safu wima kuu ni [orodha].
+1. Ubora wa takwimu: thamani zinazokosekana, nakala zinazojirudia, takwimu zisizo za kawaida. Ziorodheshe; usizirekebishe kimyakimya.
+2. Jedwali la [kiashiria] kwa [mkoa / robo mwaka / jinsia / kundi].
+3. Chati moja iliyo wazi.
+4. Mambo 3 ambayo msimamizi lazima ajue, kila moja na takwimu yake.
+Onyesha hatua za hesabu ili niweze kuzirudia.`,check:"Kokotoa takwimu moja mwenyewe kwenye Excel."},
+ {title:"Maelezo ya utendaji wa viashiria",use:"Taarifa za MEL za robo mwaka na za mwaka.",mins:"inaokoa saa 1 kwa kila robo mwaka",text:`Matokeo ya viashiria: Kiashiria | Msingi | Lengo | Halisi | Kipindi kilichopita | Nguzo ya Dira 2050
+"""[bandika jedwali]"""
+Kwa kila kiashiria, sentensi 2: asilimia ya lengo iliyofikiwa (onyesha hesabu) na sababu inayowezekana.
+Orodhesha viashiria vilivyo chini ya asilimia 75 ya lengo chini ya kichwa "Vinahitaji uangalizi".
+Usibuni sababu kamwe. Sababu isiyojulikana → "Sababu ithibitishwe na [timu]".
+Malizia kwa aya moja kuhusu jinsi matokeo yanavyochangia nguzo husika ya Dira 2050, ukitenganisha mchango na uhusishaji wa moja kwa moja.`,check:"Thibitisha sababu na timu ya programu."},
+ {title:"Mfumo wa matokeo unaohusishwa na Dira 2050",use:"Kubuni programu mpya, mpango mkakati au mfumo wa MEL.",mins:"inaokoa siku nzima ya kuandaa rasimu",text:`Programu: [jina, lengo, walengwa, mikoa, bajeti, muda].
+Jenga mfumo wa matokeo:
+Athari → Matokeo → Matokeo ya moja kwa moja (Outputs) → Shughuli, kila ngazi ikiwa na viashiria 1–2 vya SMART, chanzo cha takwimu za msingi, chanzo cha takwimu, mara ngapi na mhusika.
+Husisha kila tokeo na nguzo na kichocheo cha Dira 2050, pamoja na lengo husika la Mpango wa Maendeleo wa Miaka Mitano au mkakati wa kisekta [bandika kama unalijua].
+Orodhesha dhana kuu kwa kila ngazi na jinsi tutakavyozipima.
+Onyesha viashiria ambavyo vingekuwa ghali au visivyoaminika kukusanya.`,check:"Hakiki viashiria pamoja na watakaokusanya takwimu."},
+ {title:"Geuza kazi kuwa msaidizi wa kutumia tena",use:"Kazi yoyote unayoifanya zaidi ya mara mbili kwa mwezi.",mins:"inaokoa saa nyingi kwa timu nzima",text:`Nisaidie kujenga msaidizi wa AI wa kutumia tena kwa kazi hii: [kazi].
+Niulize swali moja baada ya jingine kuhusu: ninachokuwa nacho, ninachohitaji, kiwango cha ubora, makosa ya kawaida, na kiolezo chetu.
+Kisha andika: (1) maelekezo ya Claude Project / GPT maalum / Gemini Gem, (2) orodha ya ukaguzi atakayoipitia kabla ya kujibu, (3) mwongozo wa hatua 3 kwa wenzangu.`,check:"Mjaribu kwenye kazi moja ya zamani ambayo unajua jibu lake sahihi."},
+ {title:"Mbunifu wa mifumo ya kujiendesha",use:"Makabidhiano yanayojirudia: fomu → muhtasari → barua pepe, takwimu → dashibodi.",mins:"inaokoa saa 2–5 kwa wiki ukishaanza kutumika",text:`Fanya hili lijiendeshe: [mf. kila taarifa mpya ya KoboToolbox inakaguliwa, inafupishwa na kutumwa kwa kiongozi wa uwandani].
+Zana nilizonazo: [Kobo, Google Sheets / Excel, Gmail / Outlook, Zapier / Make / Power Automate].
+Ibuni kama Kichochezi → Hatua → Hatua ya AI (pamoja na prompt halisi) → Matokeo.
+Ongeza ukaguzi wa binadamu kabla ya chochote kutumwa nje ya timu, na orodhesha kinachoweza kwenda kombo.`,check:"Iendeshe kwa takwimu za majaribio kwa wiki moja kabla ya kuiwasha rasmi."},
+ {title:"Mpe wakala maelekezo kama mfanyakazi mpya",use:"Utafiti au uandishi wenye hatua nyingi ambao ungempa mchambuzi mdogo.",mins:"inageuza siku nzima ya kazi kuwa mapitio",text:`Lengo: [tokeo].
+Kukamilika kunamaanisha: [kinachowasilishwa, muundo, urefu].
+Unaruhusiwa: [kutafuta mtandaoni, kusoma faili hizi, kuandaa rasimu].
+Huruhusiwi: [kutuma barua pepe, kutumia fedha, kuwasiliana na mtu yeyote, kubadilisha faili nje ya folda hii].
+Simama uniulize pale: [wigo haueleweki, au kabla ya jambo lolote lisiloweza kurudishwa].
+Mwisho, orodhesha vyanzo vyako na usichoweza kuthibitisha.`,check:"Kagua kama kazi ya mfanyakazi mdogo: vyanzo kwanza, kisha hitimisho."},
+ {title:"Kifurushi cha ushahidi wa kupandishwa cheo",use:"Kabla ya tathmini ya utendaji au mazungumzo ya mshahara.",mins:"inaokoa jioni nzima",text:`Daftari langu la matokeo, mifano ya kabla na baada, na maelezo ya kazi yangu: """[bandika]"""
+Andika: (1) muhtasari wa mafanikio wa ukurasa mmoja, (2) vitone 3 vinavyohusisha matokeo yangu na malengo ya taasisi yangu [na Dira 2050 pale inapohusika], (3) maneno mafupi ya kiukweli ya kuomba [kupandishwa cheo / mapitio ya mshahara].`,check:"Kila takwimu lazima itoke kwenye daftari lako mwenyewe."}
+];
+
+// Language switch (English / Kiswahili)
+let LANG="en";
+const T=k=>UI[LANG][k];
+const EN_BACK=JSON.parse(JSON.stringify({SKILLS,LINKS,BOTH,PROMPTS,MDAS,CATS,SDGN}));
+const EN_STATIC={};
+document.querySelectorAll("[data-i18n]").forEach(el=>EN_STATIC[el.dataset.i18n]=el.innerHTML);
+const RERENDER=[];
+function localiseData(lang){
+ const sw=lang==="sw",B=EN_BACK;
+ SKILLS.forEach((s,i)=>{Object.assign(s,B.SKILLS[i]);if(sw)Object.assign(s,SW_DATA.skills[s.id])});
+ const lab=l=>l.map(([n,t])=>[n,sw?(SW_DATA.sdgLabel[t]||t):t]);
+ Object.keys(LINKS).forEach(k=>{["dira","au"].forEach(side=>{const b=B.LINKS[k][side];LINKS[k][side]={to:sw?SW_DATA.links[k][side]:b.to,sdg:lab(b.sdg)}})});
+ Object.keys(BOTH).forEach(k=>{const b=B.BOTH[k];BOTH[k]=Object.assign({},b,sw?SW_DATA.both[k]:{},{sdg:lab(b.sdg)})});
+ PROMPTS.forEach((p,i)=>{Object.assign(p,B.PROMPTS[i]);if(sw)Object.assign(p,SW_PROMPTS[i])});
+ MDAS.forEach((m,i)=>{Object.assign(m,B.MDAS[i]);if(sw)Object.assign(m,SW_DATA.mdas[i])});
+ Object.assign(CATS,sw?SW_DATA.cats:B.CATS);
+ Object.assign(SDGN,sw?SW_DATA.sdgn:B.SDGN);
+}
+const roleLabel=r=>LANG==="sw"?(SW_DATA.roles[r]||r):r;
+function setLang(lang){
+ LANG=lang==="sw"?"sw":"en";
+ document.documentElement.lang=LANG;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.innerHTML=LANG==="sw"&&SW_STATIC[k]!=null?SW_STATIC[k]:EN_STATIC[k]});
+ document.querySelectorAll("#langSwitch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+ const ds=document.getElementById("dirSearch");if(ds)ds.placeholder=T("search");
+ // swap the built-in example task names in the impact log
+ const exMap=SW_DATA.examples;
+ rows.forEach(r=>{for(const en in exMap){const s=exMap[en];if(LANG==="sw"&&r.task===en)r.task=s;if(LANG==="en"&&r.task===s)r.task=en}});
+ localiseData(LANG);
+ RERENDER.forEach(f=>f());
+ try{localStorage.setItem("clm-lang",LANG)}catch(e){}
+}
+
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1800)}
+async function copyText(text,el){try{await navigator.clipboard.writeText(text);toast(T("copied"))}catch(e){if(el&&el.select){el.removeAttribute("readonly");el.select();el.setAttribute("readonly","")}else if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast(T("selected"))}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// Ladder
+function renderLadder(){$("#ladderList").innerHTML=SKILLS.map((s,i)=>`<div class="rung"><span class="lvl">L${i+1}</span><div class="body"><span class="tag">${s.theme}</span><h3>${s.name}</h3><p class="muted">${s.desc}</p><span class="tools">${s.tools}</span><div class="ex"><div><span class="ex-h">${T("diraEx")}</span><p>${s.dira}</p><p class="lnk"><b>Agenda 2063:</b> ${LINKS[s.id].dira.to}</p>${sdgHtml(LINKS[s.id].dira.sdg)}</div><div><span class="ex-h au">${T("auEx")}</span><p>${s.au}</p><p class="lnk"><b>Dira 2050:</b> ${LINKS[s.id].au.to}</p>${sdgHtml(LINKS[s.id].au.sdg)}</div><div class="both"><span class="ex-h both-h">${T("bothEx")}</span><p>${BOTH[s.id].text}</p><p class="lnk"><b>Dira 2050:</b> ${BOTH[s.id].dira}</p><p class="lnk"><b>Agenda 2063:</b> ${BOTH[s.id].au}</p>${sdgHtml(BOTH[s.id].sdg)}</div></div></div><div class="save"><b>${s.save}</b>${T("lvl")}</div></div>`).join("");}
+RERENDER.push(renderLadder);renderLadder();
+
+// Prompt filters
+let fSkill="all",fRole="all";
+function renderFilters(){
+ $("#skillFilter").innerHTML=[`<button class="chip" type="button" data-s="all" aria-pressed="${fSkill==="all"}">${T("allSkills")}</button>`].concat(SKILLS.map(s=>`<button class="chip" type="button" data-s="${s.id}" aria-pressed="${fSkill===s.id}">${s.name}</button>`)).join("");
+ $("#roleFilter").innerHTML=[`<button class="chip" type="button" data-r="all" aria-pressed="${fRole==="all"}">${T("allRoles")}</button>`].concat(ROLES.filter(r=>r!=="Everyone").map(r=>`<button class="chip" type="button" data-r="${r}" aria-pressed="${fRole===r}">${roleLabel(r)}</button>`)).join("");
+}
+function renderPrompts(){
+ const list=PROMPTS.filter(p=>(fSkill==="all"||p.skill===fSkill)&&(fRole==="all"||(fRole==="Dira 2050 work"?p.dira:(p.roles.includes(fRole)||p.roles.includes("Everyone")))));
+ $("#promptGrid").innerHTML=list.length?list.map(p=>{const sk=SKILLS.find(s=>s.id===p.skill),id="p"+PROMPTS.indexOf(p);return `<article class="card"><div class="meta"><span class="tag">${sk.name}${p.dira?' · <span class="dira">Dira 2050</span>':''}</span><span class="mins">${p.mins}</span></div><h3>${p.title}</h3><p class="use"><b>${T("useWhen")}</b> ${esc(p.use)}</p><pre class="prompt" id="${id}">${esc(p.text)}</pre><p class="check"><b>${T("checkBefore")}</b> ${esc(p.check)}</p><button class="btn" type="button" data-copy="${id}">${T("copyPrompt")}</button></article>`}).join(""):`<p class="empty">${esc(T("noPrompts"))}</p>`;
+}
+document.addEventListener("click",e=>{
+ const s=e.target.closest("[data-s]"),r=e.target.closest("[data-r]"),c=e.target.closest("[data-copy]");
+ if(s){fSkill=s.dataset.s;renderFilters();renderPrompts()}
+ if(r){fRole=r.dataset.r;renderFilters();renderPrompts()}
+ if(c){const el=document.getElementById(c.dataset.copy);copyText(el.textContent,el)}
+});
+renderFilters();renderPrompts();
+RERENDER.push(()=>{renderFilters();renderPrompts()});
+
+// Impact log
+const KEY="aiwa-impact-v1";
+let rows;
+try{rows=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(rows)||!rows.length)rows=EXAMPLES.map(r=>({...r}));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
+const hrs=r=>Math.max(0,(+r.before-+r.after)*+r.freq/60);
+function renderRows(){
+ $("#logBody").innerHTML=rows.map((r,i)=>`<tr>
+  <td><input id="t${i}" data-i="${i}" data-k="task" value="${esc(String(r.task))}" aria-label="Task"></td>
+  <td class="num"><input id="b${i}" type="number" min="0" data-i="${i}" data-k="before" value="${r.before}" aria-label="Minutes before"></td>
+  <td class="num"><input id="a${i}" type="number" min="0" data-i="${i}" data-k="after" value="${r.after}" aria-label="Minutes with AI"></td>
+  <td class="num"><input id="f${i}" type="number" min="0" data-i="${i}" data-k="freq" value="${r.freq}" aria-label="Times per month"></td>
+  <td class="num" id="h${i}">${hrs(r).toFixed(1)}</td>
+  <td><button class="x" type="button" data-del="${i}" aria-label="Remove task">×</button></td></tr>`).join("");
+ totals();
+}
+function totals(){
+ const H=rows.reduce((a,r)=>a+hrs(r),0);
+ const B=rows.reduce((a,r)=>a+(+r.before)*(+r.freq),0),A=rows.reduce((a,r)=>a+(+r.after)*(+r.freq),0);
+ const pct=B?Math.round((1-A/B)*100):0;
+ $("#tHours").textContent=H.toFixed(1);
+ $("#tDays").textContent=Math.round(H*12/8);
+ $("#tPct").textContent=pct+"%";
+ const top=[...rows].sort((x,y)=>hrs(y)-hrs(x)).slice(0,3).map(r=>String(r.task).replace(/\s*\((example|mfano)\)/i,"").toLowerCase()).filter(Boolean);
+ const H1=H.toFixed(1),D=Math.round(H*12/8);
+ $("#pitch").value=LANG==="sw"?`Katika kipindi cha [kipindi], nimeboresha jinsi ninavyoshughulikia ${top.join(", ")} kwa kutumia zana za AI ndani ya kanuni zetu za takwimu na ubora. Nilipima muda ambao kila kazi ilichukua kabla na baada: kwa kazi hizi sasa ninaokoa takriban saa ${H1} kwa mwezi (asilimia ${pct} ya muda mdogo), takriban siku ${D} za kazi kwa mwaka. Nimewekeza muda huo kwenye [kazi zenye thamani kubwa zaidi, mf. mahusiano na wateja, uchambuzi, biashara mpya], jambo lililochangia [tokeo mahususi]. Pia nimeandaa [jina la mfumo wa kazi] ili wenzangu [idadi] waweze kuutumia. Ningependa kujadili jinsi ninavyoweza kuchukua [jukumu jipya / nafasi mpya] na maana yake kwa [daraja / mshahara] wangu.`:`Over the past [period], I redesigned how I handle ${top.join(", ")} using AI tools within our data and quality rules. I measured the time each task took before and after: across these tasks I now save about ${H.toFixed(1)} hours a month (${pct}% less time), roughly ${Math.round(H*12/8)} working days a year. I have reinvested that time in [higher-value work, e.g. client relationships, analysis, new business], which contributed to [specific result]. I have also packaged [workflow name] so that [number] colleagues can use it. I would like to discuss how I can take on [new responsibility/role] and what that means for my [grade/salary].`;
+}
+$("#logBody").addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)return;const r=rows[+t.dataset.i];r[t.dataset.k]=t.dataset.k==="task"?t.value:Math.max(0,+t.value||0);$("#h"+t.dataset.i).textContent=hrs(r).toFixed(1);totals();save()});
+$("#logBody").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){rows.splice(+d.dataset.del,1);save();renderRows()}});
+$("#addRow").onclick=()=>{rows.push({task:"",before:30,after:10,freq:4});save();renderRows();const i=rows.length-1;document.getElementById("t"+i).focus()};
+$("#resetRows").onclick=()=>{rows=EXAMPLES.map(r=>({...r}));save();renderRows();toast(T("restored"))};
+$("#copyPitch").onclick=()=>copyText($("#pitch").value,$("#pitch"));
+renderRows();
+RERENDER.push(renderRows);
+
+
+// Ministries & Institutions
+(function(){
+ const sel=$("#mdaSelect"),task=$("#mdaTask");
+ const fillSel=()=>{const v=sel.value;sel.innerHTML=MDAS.map((m,i)=>`<option value="${i}">${esc(LANG==="sw"?m.sw:m.n)}</option>`).join("");if(v)sel.value=v};fillSel();
+ const sdgL=l=>`<span class="sdgs">${l.map(n=>`<span class="sdg">SDG ${n} <i>${SDGN[n]}</i></span>`).join("")}</span>`;
+ function renderTool(){
+  const m=MDAS[+sel.value];
+  $("#mdaDetail").innerHTML=(LANG==="sw"?"":`<p class="muted" lang="sw">${T("official")} ${esc(m.sw)}</p>`)+`<p><b>${T("exInst")}</b> ${esc(m.inst)}</p><p><b>Dira 2050:</b> ${esc(m.dira)}</p><p><b>Agenda 2063:</b> ${esc(m.au)}</p>${sdgL(m.sdg)}<p><b>${T("aiHelps")}</b> ${esc(m.ai)}</p>`;
+  $("#mdaPrompt").textContent=LANG==="sw"?`Wewe ni mshauri mwandamizi wa ufuatiliaji, tathmini na kujifunza (MEL) unayefanya kazi na ${m.sw} na taasisi zake (${m.inst}).
+Muktadha:
+- Dira 2050: ${m.dira}.
+- Agenda 2063: ${m.au}.
+- SDG: ${m.sdg.map(n=>n+" "+SDGN[n]).join("; ")}.
+Kazi: ${task.value} kuhusu [mada au mradi].
+Vyanzo: tumia nyaraka nitakazoweka hapa na takwimu rasmi tu (NBS, BoT, taarifa za ${m.sw}). Usibuni takwimu. Pale ambapo hujui, sema hivyo.
+Muundo: [urefu na vichwa], kwa Kiswahili fasaha, na muhtasari mfupi wa Kiingereza mwishoni.
+Malizia kwa jedwali: Tokeo | Nguzo/kichocheo cha Dira 2050 | Lengo la Agenda 2063 | Lengo la SDG | Kiashiria | Chanzo cha takwimu.`:`You are a senior monitoring, evaluation and learning (MEL) adviser working with the ${m.n} (${m.sw}) and its institutions (${m.inst}).
+Context:
+- Dira 2050: ${m.dira}.
+- Agenda 2063: ${m.au}.
+- SDGs: ${m.sdg.map(n=>n+" "+SDGN[n]).join("; ")}.
+Task: ${task.value} on [topic or project].
+Sources: use only the documents I provide and official statistics (NBS, BoT, ${m.n} reports). Do not invent figures. Where you do not know, say so.
+Format: [length and headings], in English, with a short summary in formal Kiswahili at the end.
+Finish with a table: Result | Dira 2050 pillar/driver | Agenda 2063 goal | SDG target | Indicator | Data source.`;
+ }
+ sel.addEventListener("change",renderTool);task.addEventListener("change",renderTool);
+
+ // Full institutions directory (tanzania.go.tz/directories/mdas) with parent ministries
+ const CODES=["IKU","OMR","OWM","TAM","MIP","UTU","VIJ","FED","VIB","KIL","MIF","MAD","MAL","ARD","MAJ","AFY","ELI","JAM","HAB","NIS","UCH","UJE","MAW","KAT","NJE","NDA","ULI"];
+ const PNAME=c=>c==="HURU"?T("huru"):c==="NYI"?T("nyi"):(LANG==="sw"?MDAS[CODES.indexOf(c)].sw:MDAS[CODES.indexOf(c)].n);
+ const TY=t=>LANG==="sw"?t:(TYPE_EN[t]||t);
+ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+ const flag=t=>t[4]?` <span class="unsure">${T("verify")}</span>`:'';
+
+ let cat="all";
+ function renderGrid(){
+  $("#mdaFilter").innerHTML=[`<button class="chip" type="button" data-mc="all" aria-pressed="${cat==="all"}">${T("all27")}</button>`].concat(Object.entries(CATS).map(([k,v])=>`<button class="chip" type="button" data-mc="${k}" aria-pressed="${cat===k}">${v} (${MDAS.filter(m=>m.cat===k).length})</button>`)).join("");
+  $("#mdaGrid").innerHTML=MDAS.map((m,i)=>({m,i})).filter(o=>cat==="all"||o.m.cat===cat).map(({m,i})=>{
+   const list=TAASISI.filter(t=>t[3]===CODES[i]);
+   return `<article class="mda"><span class="tag">${CATS[m.cat]}</span><h3>${esc(LANG==="sw"?m.sw:m.n)}</h3>${LANG==="sw"?"":`<p class="inst" lang="sw">${esc(m.sw)}</p>`}<p class="lnk"><b>Dira 2050:</b> ${esc(m.dira)}</p><p class="lnk"><b>Agenda 2063:</b> ${esc(m.au)}</p>${sdgL(m.sdg)}<p class="ai"><b>AI:</b> ${esc(m.ai)}</p>
+   <details class="inst-list"><summary>${T("onList")} <b>${list.length}</b></summary>${list.length?`<ul>${list.map(t=>`<li>${esc(t[0])} <span class="muted">· ${esc(TY(t[1]))}</span>${flag(t)}</li>`).join("")}</ul>`:`<p class="muted">${T("noInst")}</p>`}</details>
+   <button class="btn ghost" type="button" data-mda="${i}">${T("build")}</button></article>`}).join("");
+ }
+ document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-mc]"),b=e.target.closest("[data-mda]");
+  if(c){cat=c.dataset.mc;renderGrid()}
+  if(b){sel.value=b.dataset.mda;renderTool();sel.scrollIntoView({behavior:"smooth",block:"center"});sel.focus({preventScroll:true})}
+ });
+
+ const q=$("#dirSearch"),fp=$("#dirParent"),ft=$("#dirType");
+ const parents=[...CODES.filter(c=>TAASISI.some(t=>t[3]===c)),"HURU","NYI"];
+ const types=[...new Set(TAASISI.map(t=>t[1]))];
+ const fillFilters=()=>{const a=fp.value,b=ft.value;
+ fp.innerHTML=`<option value="">${T("allMin")}</option>`+parents.map(c=>`<option value="${c}">${esc(PNAME(c))} (${TAASISI.filter(t=>t[3]===c).length})</option>`).join("");
+ ft.innerHTML=`<option value="">${T("allTypes")}</option>`+types.map(x=>`<option value="${esc(x)}">${esc(TY(x))}</option>`).join("");
+ fp.value=a;ft.value=b};
+ function draw(){
+  const s=q.value.trim().toLowerCase();
+  const list=TAASISI.filter(t=>(!fp.value||t[3]===fp.value)&&(!ft.value||t[1]===ft.value)&&(!s||(t[0]+" "+t[2]+" "+PNAME(t[3])+" "+TY(t[1])).toLowerCase().includes(s)));
+  $("#dirBody").innerHTML=list.map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(TY(t[1]))}</td><td>${esc(PNAME(t[3]))}${flag(t)}</td><td><a href="${esc(t[2])}" target="_blank" rel="noopener">${esc(host(t[2]))}</a></td></tr>`).join("")||`<tr><td colspan="4" class="empty">${T("noMatch")}</td></tr>`;
+  $("#dirCount").textContent=T("showing")(list.length,TAASISI.length);
+ }
+ [q,fp,ft].forEach(el=>el.addEventListener("input",draw));
+ fillFilters();renderTool();renderGrid();draw();
+ RERENDER.push(()=>{fillSel();fillFilters();renderTool();renderGrid();draw()});
+})();
+
+
+// Tabbed views: show one section at a time, routed on the URL hash
+(function(){
+ const links=[...document.querySelectorAll("nav.toc a")];
+ const views=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+ const ids=views.map(v=>v.id);
+ const buildPagers=()=>views.forEach((v,i)=>{
+  v.classList.add("view");
+  const old=v.querySelector(":scope > nav.pager");if(old)old.remove();
+  const p=document.createElement("nav");p.className="pager";p.setAttribute("aria-label","Section navigation");
+  const prev=views[i-1],next=views[i+1],name=id=>links[ids.indexOf(id)].textContent;
+  p.innerHTML=(prev?`<a href="#${prev.id}"><small>${T("prev")}</small>← ${name(prev.id)}</a>`:"")+(next?`<a class="next" href="#${next.id}"><small>${T("next")}</small>${name(next.id)} →</a>`:"");
+  v.appendChild(p);
+ });
+ buildPagers();RERENDER.push(buildPagers);
+ function show(scroll){
+  const id=ids.includes(location.hash.slice(1))?location.hash.slice(1):ids[0];
+  views.forEach(v=>v.hidden=v.id!==id);
+  links.forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const cur=links[ids.indexOf(id)];if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
+  if(scroll){const nav=document.querySelector("nav.toc");const top=nav.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top})}
+ }
+ addEventListener("hashchange",()=>show(true));
+ show(false);
+})();
+
+// Language switch wiring
+document.getElementById("langSwitch").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+(function(){let l="en";try{l=localStorage.getItem("clm-lang")||"en"}catch(e){}if(l==="sw")setLang("sw")})();
+</script>
+</body>
+</html>

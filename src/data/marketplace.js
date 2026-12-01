@@ -127,6 +127,18 @@ const digitalProducts = [
 
 const freeResources = [
   {
+    slug: 'ai-skills-toolkit',
+    category: 'free-resource',
+    title: 'AI Skills Toolkit for Dira 2050 and Agenda 2063',
+    summary: 'Seven practical AI skills with Dira 2050, Agenda 2063 and SDG examples, a 17-prompt library, ready-made prompts for all 27 ministries and a 30-day plan. English and Kiswahili.',
+    audience: 'Public servants, MEL teams, consultants and managers',
+    details: ['Interactive toolkit', 'English and Kiswahili'],
+    outcomes: ['Prompts you can copy today', 'A prompt for every ministry', 'An impact log for your appraisal'],
+    price: 'Free',
+    status: 'free',
+    url: '/ai-skills-toolkit/',
+  },
+  {
     slug: 'dira-2050-skills-compass',
     category: 'free-resource',
     title: 'Dira 2050 Skills Compass',

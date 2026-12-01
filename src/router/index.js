@@ -31,6 +31,8 @@ const router = createRouter({
     { path: '/ai-services', redirect: '/ai-opportunities' },
     { path: '/sectors/:slug', name: 'sector', component: () => import('../pages/SectorPage.vue'), meta: { title: 'Sector | CLM Consultants Limited' } },
     { path: '/dira-2050', name: 'dira-2050', component: () => import('../pages/DiraPage.vue'), meta: { title: 'Dira 2050 Evidence-to-Action Intelligence | CLM Consultants Limited', description: 'Helping Tanzanian public institutions, businesses and research organisations turn Dira 2050 ambitions into measurable performance, evidence-informed decisions and verifiable results.' } },
+    // The AI Skills Toolkit is a standalone page in public/ai-skills-toolkit/; load it outside the app.
+    { path: '/ai-skills-toolkit', component: () => import('../pages/NotFoundPage.vue'), beforeEnter: () => { window.location.replace('/ai-skills-toolkit/'); return false } },
     { path: '/case-studies/:slug', name: 'case-study-detail', component: () => import('../pages/CaseStudyDetailPage.vue'), meta: { title: 'Case Study | CLM Consultants Limited' } },
     { path: '/case-studies', name: 'case-studies', component: () => import('../pages/CaseStudiesPage.vue'), meta: { title: 'Case Studies | CLM Consultants Limited' } },
     // Digital products now live in the Courses & Tools catalogue (src/data/marketplace.js).

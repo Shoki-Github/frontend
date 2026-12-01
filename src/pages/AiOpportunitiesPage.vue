@@ -39,6 +39,7 @@ function contactLink(topic) {
           <article v-for="opportunity in aiOpportunities" :key="opportunity.title" :id="opportunity.id" class="content-card scroll-mt-24 p-5 md:p-6">
             <h3 class="text-lg font-bold leading-snug text-ink">{{ opportunity.title }}</h3>
             <p class="mt-2 text-sm leading-6 text-muted">{{ opportunity.description }}</p>
+            <a v-if="opportunity.link" :href="opportunity.link.href" class="mt-3 inline-block text-sm font-bold text-brand underline underline-offset-2">{{ opportunity.link.label }} →</a>
           </article>
         </div>
       </div>

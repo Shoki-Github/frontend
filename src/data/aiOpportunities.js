@@ -29,5 +29,6 @@ export const aiOpportunities = [
   {
     title: 'AI Skills for MEL Professionals',
     description: 'Training is most useful when people can apply it to their work. CLM Consultants Limited provides practical training and coaching to help teams use AI in reporting, data analysis, evaluation and learning. Sessions can be tailored to your organisation’s tasks, tools and data policies.',
+    link: { href: '/ai-skills-toolkit/', label: 'Open the free AI Skills Toolkit' },
   },
 ]
