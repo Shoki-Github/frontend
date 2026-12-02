@@ -62,6 +62,15 @@ export const serviceLines = [
     slug: 'data-dashboards-bi',
     title: 'Data, Dashboards & Business Intelligence',
     summary: 'Real-time dashboards that turn routine data into management decisions.',
+    video: {
+      src: '/dashboard-demo.webm',
+      poster: '/dashboard-demo-poster.jpg',
+      eyebrow: 'See it in practice',
+      title: 'From routine data to decisions',
+      text: 'A short, slow-paced walk through a typical MEL dashboard: field submissions arrive from mobile forms, indicators update, the trend is tracked against an agreed target, districts are compared and an alert becomes an action agreed in the management meeting.',
+      caption: 'Illustrative data. The figures and district names are examples, not client results.',
+      label: 'Animated demonstration of a CLM MEL dashboard with indicator tiles, a trend chart against an 80% target, a district comparison and an alert that leads to an agreed action. Illustrative data.',
+    },
     challenge: 'Routine data is most useful when it is reliable, organised and linked to decisions. Clear measures and practical systems help managers review performance and act on what they learn.',
     deliverables: [
       'Digital data collection (KoboToolbox, ODK, mobile forms)',
