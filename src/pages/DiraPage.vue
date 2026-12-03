@@ -107,7 +107,7 @@ const reset = () => {
           </li>
         </ol>
 
-        <div class="mt-8 grid items-center gap-6 rounded-2xl bg-navy p-5 text-white md:p-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+        <div id="national-context-video" class="mt-8 scroll-mt-24 grid items-center gap-6 rounded-2xl bg-navy p-5 text-white md:p-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
           <figure>
             <video
               class="aspect-video w-full rounded-xl bg-black object-cover"
